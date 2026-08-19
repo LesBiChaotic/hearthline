@@ -11,7 +11,9 @@ import {
   Eye,
   Lock,
   Cpu,
-  Check
+  Check,
+  ArrowRight,
+  X
 } from 'lucide-react';
 
 export const FaceSynthesisModal: React.FC = () => {
@@ -24,22 +26,32 @@ export const FaceSynthesisModal: React.FC = () => {
 
   const { playUiSound } = useSound();
 
+  const [pendingChoice, setPendingChoice] = useState<StoryEnding | null>(null);
   const [simulationRunning, setSimulationRunning] = useState(false);
-  const [selectedEndingMode, setSelectedEndingMode] = useState<StoryEnding | null>(null);
 
-  const handleTriggerEnding = (ending: StoryEnding) => {
+  const confirmEnding = (ending: StoryEnding) => {
     playUiSound('save');
     setSimulationRunning(true);
     setTimeout(() => {
       resolveEnding(ending);
-      setSelectedEndingMode(ending);
       setSimulationRunning(false);
+      setPendingChoice(null);
       if (ending === 'ENDING_B_FACE') {
         playUiSound('notify');
       } else {
         playUiSound('pin');
       }
-    }, 2000);
+    }, 1800);
+  };
+
+  const getChoiceLabel = (ending: StoryEnding) => {
+    switch (ending) {
+      case 'ENDING_A_FRAGMENT': return 'Preserve Variants (Refuse Synthesis)';
+      case 'ENDING_B_FACE': return 'Complete Synthesis (Face)';
+      case 'ENDING_C_UNRESOLVED': return 'Leave Unresolved';
+      case 'ENDING_D_FALSE_CONTRADICTION': return 'Advanced: Introduce False Variants';
+      default: return '';
+    }
   };
 
   return (
@@ -61,9 +73,22 @@ export const FaceSynthesisModal: React.FC = () => {
 
         {activeEnding !== 'NONE' && (
           <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-            TERMINAL STATE: {activeEnding}
+            ACTIVE WORLD STATE: {activeEnding}
           </span>
         )}
+      </div>
+
+      {/* Warning Banner Required by Addendum */}
+      <div className="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-500/30 flex items-start gap-3 text-xs">
+        <AlertTriangle className="text-amber-600 flex-shrink-0 mt-0.5" size={18} />
+        <div>
+          <strong className="font-bold text-amber-900 dark:text-amber-200 block mb-0.5">
+            CAUTION: IRREVERSIBLE RESEARCH IMPLICATION
+          </strong>
+          <p className="text-stone-700 dark:text-stone-300 leading-relaxed">
+            "Combining witness descriptions may change the current research model." The platform's live world, sighting feeds, and historical records adapt to your decision.
+          </p>
+        </div>
       </div>
 
       {/* Synthesis Visual Screen */}
@@ -135,19 +160,19 @@ export const FaceSynthesisModal: React.FC = () => {
             <button
               type="button"
               disabled={simulationRunning}
-              onClick={() => handleTriggerEnding('ENDING_A_FRAGMENT')}
-              className={`w-full p-3 rounded-xl border text-left transition-all ${
+              onClick={() => setPendingChoice('ENDING_A_FRAGMENT')}
+              className={`w-full p-3.5 rounded-xl border text-left transition-all ${
                 activeEnding === 'ENDING_A_FRAGMENT'
                   ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 font-bold'
                   : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-200 hover:bg-stone-100'
               }`}
             >
               <div className="font-bold flex items-center justify-between">
-                <span>Ending A: Refuse Facial Synthesis (Preserve Contradiction)</span>
+                <span>Preserve Variants (Refuse Synthesis)</span>
                 {activeEnding === 'ENDING_A_FRAGMENT' && <Check size={14} />}
               </div>
               <div className="text-[11px] text-stone-500 mt-1 font-normal">
-                Enforce Dr. Celia Rusk's 2003 rule. The Hollow Man remains fragmented.
+                Enforce Dr. Celia Rusk's 2003 rule. The Hollow Man remains fragmented across parishes.
               </div>
             </button>
 
@@ -155,15 +180,15 @@ export const FaceSynthesisModal: React.FC = () => {
             <button
               type="button"
               disabled={simulationRunning}
-              onClick={() => handleTriggerEnding('ENDING_B_FACE')}
-              className={`w-full p-3 rounded-xl border text-left transition-all ${
+              onClick={() => setPendingChoice('ENDING_B_FACE')}
+              className={`w-full p-3.5 rounded-xl border text-left transition-all ${
                 activeEnding === 'ENDING_B_FACE'
                   ? 'border-amber-600 bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100 font-bold'
                   : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-200 hover:bg-stone-100'
               }`}
             >
               <div className="font-bold flex items-center justify-between">
-                <span>Ending B: Complete Facial Synthesis (Full Manifestation)</span>
+                <span>Synthesize (Complete Facial Manifestation)</span>
                 {activeEnding === 'ENDING_B_FACE' && <Check size={14} />}
               </div>
               <div className="text-[11px] text-stone-500 mt-1 font-normal">
@@ -175,15 +200,15 @@ export const FaceSynthesisModal: React.FC = () => {
             <button
               type="button"
               disabled={simulationRunning}
-              onClick={() => handleTriggerEnding('ENDING_C_UNRESOLVED')}
-              className={`w-full p-3 rounded-xl border text-left transition-all ${
+              onClick={() => setPendingChoice('ENDING_C_UNRESOLVED')}
+              className={`w-full p-3.5 rounded-xl border text-left transition-all ${
                 activeEnding === 'ENDING_C_UNRESOLVED'
                   ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-950 dark:text-blue-100 font-bold'
                   : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-200 hover:bg-stone-100'
               }`}
             >
               <div className="font-bold flex items-center justify-between">
-                <span>Ending C: Leave Session Unresolved</span>
+                <span>Leave Unresolved</span>
                 {activeEnding === 'ENDING_C_UNRESOLVED' && <Check size={14} />}
               </div>
               <div className="text-[11px] text-stone-500 mt-1 font-normal">
@@ -195,15 +220,15 @@ export const FaceSynthesisModal: React.FC = () => {
             <button
               type="button"
               disabled={simulationRunning}
-              onClick={() => handleTriggerEnding('ENDING_D_FALSE_CONTRADICTION')}
-              className={`w-full p-3 rounded-xl border text-left transition-all ${
+              onClick={() => setPendingChoice('ENDING_D_FALSE_CONTRADICTION')}
+              className={`w-full p-3.5 rounded-xl border text-left transition-all ${
                 activeEnding === 'ENDING_D_FALSE_CONTRADICTION'
                   ? 'border-purple-600 bg-purple-50 dark:bg-purple-950/40 text-purple-950 dark:text-purple-100 font-bold'
                   : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-200 hover:bg-stone-100'
               }`}
             >
               <div className="font-bold flex items-center justify-between">
-                <span>Ending D: Submit False Contradictory Data</span>
+                <span>Advanced: Introduce False Variants</span>
                 {activeEnding === 'ENDING_D_FALSE_CONTRADICTION' && <Check size={14} />}
               </div>
               <div className="text-[11px] text-stone-500 mt-1 font-normal">
@@ -214,11 +239,58 @@ export const FaceSynthesisModal: React.FC = () => {
         </div>
       </div>
 
+      {/* Confirmation Dialog / Sheet (No Accidental One-Tap Ending on Mobile) */}
+      {pendingChoice && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-rose-600 font-mono text-xs font-bold">
+                <ShieldAlert size={16} />
+                <span>CONFIRM PROTOCOL EXECUTION</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingChoice(null)}
+                className="p-1 rounded-lg text-stone-400 hover:text-stone-700"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100">
+              Apply {getChoiceLabel(pendingChoice)}?
+            </h3>
+
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+              This action will commit telemetry to the regional database pipeline and update living community threads and sighting patterns.
+            </p>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setPendingChoice(null)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-100"
+              >
+                Go Back
+              </button>
+              <button
+                type="button"
+                disabled={simulationRunning}
+                onClick={() => confirmEnding(pendingChoice)}
+                className="px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs shadow-sm flex items-center gap-1.5"
+              >
+                {simulationRunning ? 'Applying Protocol...' : 'Confirm Action'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Terminal Telemetry Readout Box */}
       {activeEnding !== 'NONE' && (
         <div className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs border border-stone-800 space-y-3">
           <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-amber-400 font-bold">
-            <span>TERMINAL ARCHIVAL TELEMETRY</span>
+            <span>LIVE CONVERGENCE TELEMETRY</span>
             <span>TIER 8 RESOLUTION</span>
           </div>
 

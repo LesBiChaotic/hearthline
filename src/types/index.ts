@@ -22,17 +22,17 @@ export type AnatomicalZone =
   | 'face_unindexed_greywake';
 
 export interface VisitorAvatar {
-  iconStyle: 'geometric' | 'folk-seal' | 'sketch' | 'field-mark' | 'monogram';
-  faceOrSymbol: string;
+  iconStyle: 'geometric' | 'folk-seal' | 'sketch' | 'field-mark' | 'monogram' | 'naturalist';
+  faceOrSymbol: string; // 'lantern' | 'moth' | 'river stone' | 'field recorder' | 'old key' | 'fox' | 'map pin' | 'notebook' | 'radio tower' | etc.
   colors: {
     primary: string;
     secondary: string;
     background: string;
   };
-  frame: 'circle' | 'square' | 'octagon' | 'shield' | 'double-ring';
-  background: 'solid' | 'radial' | 'mesh' | 'field-lines';
+  frame: 'circle' | 'square' | 'octagon' | 'shield' | 'double-ring' | 'lens' | 'stamp';
+  background: 'solid' | 'radial' | 'mesh' | 'field-lines' | 'cadastre-grid';
   badge: string;
-  expression: 'observant' | 'scholarly' | 'neutral' | 'curious' | 'wary';
+  expression: 'observant' | 'scholarly' | 'neutral' | 'curious' | 'wary' | 'thoughtful';
 }
 
 export interface VisitorPreferences {
@@ -46,6 +46,66 @@ export interface VisitorPreferences {
   highContrast: boolean;
   reducedMotion: boolean;
   storyAccess: StoryAccessMode;
+}
+
+export interface AccountHistoryItem {
+  id: string;
+  date: string;
+  type: 'joined' | 'saved_legend' | 'comment' | 'followed_town' | 'pattern_compare' | 'archive_unlock';
+  title: string;
+  description: string;
+}
+
+export interface MilestoneItem {
+  id: string;
+  title: string;
+  description: string;
+  unlockedAt: string | null;
+  rewardType: 'avatar_frame' | 'map_accent' | 'field_note_cover' | 'legacy_icon';
+  rewardValue: string;
+}
+
+export interface FollowedItem {
+  type: 'town' | 'legend' | 'contributor' | 'thread';
+  id: string;
+  title: string;
+  followedAt: string;
+}
+
+export interface ContinueReadingState {
+  lastLegendId?: string;
+  lastLegendTitle?: string;
+  lastArchiveId?: string;
+  lastArchiveTitle?: string;
+  lastDraftFieldNote?: {
+    title: string;
+    body: string;
+    townId?: string;
+    legendId?: string;
+  };
+  lastPuzzleId?: string;
+  lastPuzzleTitle?: string;
+  lastThreadDraft?: {
+    threadId: string;
+    content: string;
+  };
+  lastPatternComparison?: {
+    timestamp: string;
+    selectedZones: string[];
+  };
+}
+
+export interface VisitorArchiveEcho {
+  echoId: string;
+  visitorAccountId: string;
+  apparentDate: string;
+  sourceEra: string;
+  handleSnapshot: string;
+  avatarApproximation: string;
+  associatedLegendIds: string[];
+  associatedRelationshipOrPatternId?: string;
+  confidence: number;
+  storyTier: number;
 }
 
 export interface VisitorAccount {
@@ -63,6 +123,10 @@ export interface VisitorAccount {
   lastActive: string;
   preferences: VisitorPreferences;
   storyFlags: string[];
+  followedItems?: FollowedItem[];
+  accountHistory?: AccountHistoryItem[];
+  milestones?: MilestoneItem[];
+  continueReading?: ContinueReadingState;
 }
 
 export interface Town {

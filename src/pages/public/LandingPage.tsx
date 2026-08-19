@@ -19,11 +19,12 @@ import {
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { storyTier, activeEnding, finalTelemetry } = useStoryArg();
+  const { storyTier, activeEnding, finalTelemetry, storyFlags } = useStoryArg();
   const { playUiSound } = useSound();
   const [selectedLegendIndex, setSelectedLegendIndex] = useState(0);
 
   const activeLegend = mockLegends[selectedLegendIndex] || mockLegends[0];
+  const hasGreywakeUnlocked = storyFlags.includes('FLAG_CORRIDOR_ALIGNED') || storyTier >= 4;
 
   return (
     <div className="space-y-12 pb-16">
@@ -40,13 +41,25 @@ export const LandingPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed font-sans max-w-2xl">
-            A collaborative map and open research archive for regional oral history, roadside encounters, cadastre anomalies, and disputed folklore across eight contiguous townships.
+            A collaborative map and open research archive for regional oral history, roadside encounters, cadastre anomalies, and disputed folklore across thirty contiguous townships.
           </p>
 
-          {/* Core Principle Badge */}
+          {/* Core Principle Badge / Stage 6 Quote Evolution */}
           <div className="p-3.5 rounded-xl bg-white/70 dark:bg-stone-900/70 border border-stone-200 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300 font-serif italic max-w-xl">
-            "A story can matter without being literally true."
+            {storyTier >= 6
+              ? '"They\'re starting to describe the same thing."'
+              : '"A story can matter without being literally true."'}
           </div>
+
+          {/* Stage 4: Greywake search tag pill if unlocked */}
+          {hasGreywakeUnlocked && (
+            <div className="flex items-center gap-2 text-xs font-mono text-stone-500">
+              <span>Recent Search Coordinates:</span>
+              <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">
+                Greywake Tidal Basin (44.2 km Baseline)
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
@@ -76,13 +89,15 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Hero Decorative Silhouette Visual (Story Reactive) */}
-        <div className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 opacity-15 dark:opacity-20 pointer-events-none select-none">
+        {/* Hero Decorative Silhouette Visual (Story Reactive with Negative Space Face at Stage 8) */}
+        <div className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 opacity-15 dark:opacity-25 pointer-events-none select-none">
           <svg width="220" height="220" viewBox="0 0 200 200" fill="none" stroke="currentColor" className="text-stone-800 dark:text-stone-200">
             {/* Rigid coat outline */}
-            <path d="M 100 40 L 70 90 L 50 180 L 150 180 L 130 90 Z" strokeWidth="2" strokeDasharray={activeEnding === 'ENDING_B_FACE' ? 'none' : '4 3'} />
-            {/* High collar */}
+            <path d="M 100 40 L 70 90 L 50 180 L 150 180 L 130 90 Z" strokeWidth="2" strokeDasharray={activeEnding === 'ENDING_B_FACE' || storyTier >= 5 ? 'none' : '4 3'} />
+            {/* High collar with pins */}
             <path d="M 85 45 L 85 20 L 115 20 L 115 45 Z" strokeWidth="2.5" />
+            <circle cx="89" cy="30" r="1.5" fill="currentColor" />
+            <circle cx="111" cy="30" r="1.5" fill="currentColor" />
             {/* Head oval / Face vector */}
             {activeEnding === 'ENDING_B_FACE' ? (
               <g>
@@ -90,6 +105,12 @@ export const LandingPage: React.FC = () => {
                 <path d="M 94 20 Q 100 24 106 20" strokeWidth="1.5" />
                 <circle cx="95" cy="16" r="1.5" fill="currentColor" />
                 <circle cx="105" cy="16" r="1.5" fill="currentColor" />
+              </g>
+            ) : activeEnding === 'ENDING_A_FRAGMENT' ? (
+              <g>
+                {/* Separated regional clusters */}
+                <ellipse cx="92" cy="22" rx="6" ry="12" strokeWidth="1.5" strokeDasharray="2 2" />
+                <ellipse cx="108" cy="22" rx="6" ry="12" strokeWidth="1.5" strokeDasharray="2 2" />
               </g>
             ) : (
               <ellipse cx="100" cy="22" rx="14" ry="18" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -132,12 +153,12 @@ export const LandingPage: React.FC = () => {
         </section>
       )}
 
-      {/* Interactive Atlas Preview Section */}
+      {/* Regional Cadastres Preview */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100">
-              The 8 Regional Cadastres
+              The 30 Regional Cadastres
             </h2>
             <p className="text-xs sm:text-sm text-stone-500 font-sans mt-0.5">
               Explore interconnected townships, surveyor triangulation benchmarks, and reported sightings.
@@ -172,7 +193,20 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Rotating Featured Legend Corpus */}
+      {/* Stage 7: Neutral Unresolved Cluster Placeholder */}
+      {storyTier >= 7 && (
+        <section className="p-5 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-xs font-mono flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping" />
+            <span className="font-bold text-stone-900 dark:text-stone-100">
+              UNRESOLVED CLUSTER (Inter-Parish Coordinate Anomaly)
+            </span>
+          </div>
+          <span className="text-stone-500">Awaiting Pattern Lab Classification</span>
+        </section>
+      )}
+
+      {/* Rotating Featured Legend Corpus (Stage 2 shows duplicate local names) */}
       <section className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 dark:border-stone-800 pb-4">
           <div>
@@ -187,131 +221,39 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 self-start sm:self-auto">
-            {mockLegends.map((l, idx) => (
+          <div className="flex items-center gap-1.5 self-start sm:self-auto overflow-x-auto max-w-full pb-1">
+            {mockLegends.slice(0, 6).map((l, idx) => (
               <button
                 key={l.id}
                 type="button"
                 onClick={() => setSelectedLegendIndex(idx)}
-                className={`px-3 py-1 text-xs font-mono rounded-lg transition-colors ${
+                className={`px-3 py-1 text-xs font-mono rounded-lg whitespace-nowrap transition-colors ${
                   selectedLegendIndex === idx
                     ? 'bg-amber-700 text-white font-bold'
                     : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200'
                 }`}
               >
-                0{idx + 1}
+                {/* Stage 2 displays localized naming variation */}
+                {storyTier >= 2 && idx === 0 ? 'The High-Coat' : storyTier >= 2 && idx === 1 ? 'Turn-Collar' : `Legend #${idx + 1}`}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-serif">
-              {activeLegend.fullText}
-            </p>
+        <div className="space-y-4">
+          <p className="text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-sans">
+            {activeLegend.fullText.slice(0, 450)}...
+          </p>
 
-            {activeLegend.operationalInstructionNote && (
-              <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-950 dark:text-amber-200 text-xs font-mono">
-                {activeLegend.operationalInstructionNote}
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-4 bg-stone-50 dark:bg-stone-950/60 p-5 rounded-2xl border border-stone-100 dark:border-stone-800">
-            <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-stone-700 dark:text-stone-300">
-              Documented Taboos & Rules
-            </h4>
-            <ul className="space-y-2 text-xs text-stone-600 dark:text-stone-400 font-sans">
-              {activeLegend.rules.map((rule, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-amber-600 font-bold">•</span>
-                  <span>{rule}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <Link
-                to={`/legends/${activeLegend.id}`}
-                className="w-full py-2 rounded-xl bg-stone-200 dark:bg-stone-800 hover:bg-amber-700 hover:text-white text-stone-800 dark:text-stone-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
-              >
-                Inspect Archival Record <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Community & Methodology Callout */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400">
-              <MessagesSquare size={22} />
-            </div>
-            <div>
-              <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
-                Community Discussion Rooms
-              </h3>
-              <p className="text-xs text-stone-500 font-sans">
-                Exchange field reports, hydrophone captures, and oral histories.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            {mockThreads.slice(0, 2).map(th => (
-              <Link
-                key={th.id}
-                to={`/community/thread/${th.id}`}
-                className="block p-3 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-100 dark:border-stone-800 hover:border-amber-600 transition-colors"
-              >
-                <div className="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-1">
-                  {th.title}
-                </div>
-                <div className="text-[11px] text-stone-500 font-mono mt-0.5">
-                  @{th.authorHandle} • {th.posts.length} replies
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <Link
-            to="/community"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
-          >
-            Enter Discussion Rooms <ArrowRight size={13} />
-          </Link>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400">
-                <ShieldCheck size={22} />
-              </div>
-              <div>
-                <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
-                  Archival Methodology & Context
-                </h3>
-                <p className="text-xs text-stone-500 font-sans">
-                  The Rule of Contradiction Retention and oral history ethics.
-                </p>
-              </div>
-            </div>
-
-            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-sans">
-              Unlike encyclopedic databases that harmonize discrepancies, Hearthline explicitly preserves dissenting witness details. Contradiction is not an error—it is the foundational boundary that maintains cultural memory.
-            </p>
-          </div>
-
-          <div className="pt-2">
+          <div className="flex justify-between items-center pt-2">
+            <span className="text-xs font-mono text-stone-400">
+              {activeLegend.sources.length} Archival Citations • {activeLegend.rules.length} Traditional Rules
+            </span>
             <Link
-              to="/methodology"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              to={`/legends/${activeLegend.id}`}
+              className="px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-700 hover:text-white text-stone-900 dark:text-stone-100 text-xs font-semibold transition-colors flex items-center gap-1"
             >
-              Read Verification Standards <ArrowRight size={13} />
+              Read Full Legend Dossier <ArrowRight size={14} />
             </Link>
           </div>
         </div>
