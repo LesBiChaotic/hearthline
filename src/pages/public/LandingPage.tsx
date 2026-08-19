@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { mockTowns } from '../../mockData/towns';
 import { mockLegends } from '../../mockData/legends';
+import { mockSightings } from '../../mockData/sightings';
 import { useStoryArg } from '../../context/StoryArgContext';
 import { useSound } from '../../context/SoundContext';
 import {
