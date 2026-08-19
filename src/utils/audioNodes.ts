@@ -59,7 +59,7 @@ class ProceduralAudioEngine {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(580, now);
         osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);
-        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
         osc.start(now);
         osc.stop(now + 0.09);
@@ -69,7 +69,7 @@ class ProceduralAudioEngine {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(440, now);
         osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         osc.start(now);
         osc.stop(now + 0.13);
@@ -79,7 +79,7 @@ class ProceduralAudioEngine {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(320, now);
         osc.frequency.setValueAtTime(480, now + 0.04);
-        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.setValueAtTime(0.15, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
         osc.start(now);
         osc.stop(now + 0.11);
@@ -97,7 +97,7 @@ class ProceduralAudioEngine {
 
       case 'drawer':
         // Filtered low scrape
-        osc.type = 'sawtooth';
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(140, now);
         osc.frequency.linearRampToValueAtTime(90, now + 0.15);
         gain.gain.setValueAtTime(0.15, now);
@@ -107,34 +107,36 @@ class ProceduralAudioEngine {
         break;
 
       case 'success':
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, now); // C5
-        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
-        gain.gain.setValueAtTime(0.25, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        // Soft three-note wooden/paper acoustic cue (C4 -> E4 -> G4)
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(261.63, now); // C4
+        osc.frequency.setValueAtTime(329.63, now + 0.09); // E4
+        osc.frequency.setValueAtTime(392.00, now + 0.18); // G4
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
         osc.start(now);
-        osc.stop(now + 0.36);
+        osc.stop(now + 0.46);
         break;
 
       case 'fail':
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.linearRampToValueAtTime(160, now + 0.2);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        // Quiet low tap (110 Hz rapid dampening)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         osc.start(now);
-        osc.stop(now + 0.23);
+        osc.stop(now + 0.13);
         break;
 
       case 'notify':
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.setValueAtTime(880, now + 0.06);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.setValueAtTime(680, now + 0.06);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         osc.start(now);
-        osc.stop(now + 0.19);
+        osc.stop(now + 0.23);
         break;
     }
   }
@@ -149,25 +151,25 @@ class ProceduralAudioEngine {
     const now = ctx.currentTime;
 
     if (theme === 'crt') {
-      // 15.7 kHz faint whistle + 60 Hz hum
+      // 60 Hz hum + subtle harmonics
       const osc60 = ctx.createOscillator();
       osc60.type = 'sine';
       osc60.frequency.setValueAtTime(60, now);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.setValueAtTime(0.06, now);
       gain.connect(this.ambientGain);
       osc60.connect(gain);
       osc60.start();
       this.currentAmbientSource = osc60;
     } else if (theme === 'patternLab') {
-      // 440 Hz / 110 Hz deep sine harmonic
+      // 110 Hz deep sine harmonic
       const osc = ctx.createOscillator();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(110, now);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.setValueAtTime(0.04, now);
       gain.connect(this.ambientGain);
       osc.connect(gain);
       osc.start();
@@ -191,7 +193,7 @@ class ProceduralAudioEngine {
         filter.frequency.setValueAtTime(theme === 'wind' ? 320 : 180, now);
 
         const gain = ctx.createGain();
-        gain.gain.setValueAtTime(theme === 'quiet' ? 0.03 : 0.06, now);
+        gain.gain.setValueAtTime(theme === 'quiet' ? 0.02 : 0.05, now);
 
         noise.connect(filter);
         filter.connect(gain);
