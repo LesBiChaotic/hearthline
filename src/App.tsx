@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Context Providers
 import { ThemeFontProvider } from './context/ThemeFontContext';
@@ -75,7 +75,7 @@ export function App() {
           <SoundProvider>
             <SavedCollectionProvider>
               <SearchModalProvider>
-                <BrowserRouter>
+                <HashRouter>
                   <Routes>
                     <Route element={<MainLayout />}>
                       {/* Public Routes */}
@@ -142,7 +142,7 @@ export function App() {
                       <Route path="*" element={<Navigate to="/" replace />} />
                     </Route>
                   </Routes>
-                </BrowserRouter>
+                </HashRouter>
               </SearchModalProvider>
             </SavedCollectionProvider>
           </SoundProvider>
