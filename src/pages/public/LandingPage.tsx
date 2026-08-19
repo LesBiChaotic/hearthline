@@ -193,8 +193,8 @@ export const LandingPage: React.FC = () => {
                   {town.summary}
                 </p>
                 <div className="mt-4 pt-4 border-t border-stone-100 dark:border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
-                  <span>{town.legends.length} Legends</span>
-                  <span>{town.sightings.length} Reports</span>
+                  <span>{mockLegends.filter(l => l.townIds.includes(town.id)).length} Legends</span>
+                  <span>{mockSightings.filter(s => s.townId === town.id).length} Reports</span>
                 </div>
               </Link>
             ))}

@@ -28,11 +28,7 @@ export const AtlasPage: React.FC = () => {
               playUiSound('pin');
               setViewMode('map');
             }}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors ${
-              viewMode === 'map'
-                ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-sm'
-                : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'
-            }`}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors bg-emerald-700 dark:bg-emerald-600 text-white shadow-sm`}
           >
             <Map size={15} />
             <span className="hidden sm:inline">Spatial Map</span>
@@ -43,11 +39,7 @@ export const AtlasPage: React.FC = () => {
               playUiSound('pin');
               setViewMode('list');
             }}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors ${
-              viewMode === 'list'
-                ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-sm'
-                : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'
-            }`}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800`}
           >
             <List size={15} />
             <span className="hidden sm:inline">Accessible Index</span>
