@@ -23,7 +23,7 @@ export const CreatureDetailPage: React.FC = () => {
 
   const creature = mockCreatures.find(c => c.id === creatureId) || mockCreatures[0];
   const relatedLegends = mockLegends.filter(l => creature.relatedLegends.includes(l.id));
-  const relatedSightings = mockSightings.filter(s => creature.sightings.includes(s.id));
+  const relatedSightings = mockSightings.filter(s => (creature.sightings || []).includes(s.id));
   const saved = isSaved(creature.id);
 
   const handleToggleSave = () => {

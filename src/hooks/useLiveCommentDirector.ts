@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CommunityPost } from '../types';
-import { authoredReplyLibrary } from '../mockData/communityData';
+import { authoredReplyLibrary, AuthoredReplyTemplate } from '../mockData/communityData';
 import { useSound } from '../context/SoundContext';
 import { useStoryArg } from '../context/StoryArgContext';
 
@@ -14,8 +14,8 @@ export const useLiveCommentDirector = (threadId: string, onReplyArrived?: (reply
     setIsSimulating(true);
 
     // Select matched replies based on keywords
-    let matchedReplies = authoredReplyLibrary.filter(item =>
-      item.triggerKeywords.some(k => textLower.includes(k))
+    let matchedReplies = authoredReplyLibrary.filter((item: AuthoredReplyTemplate) =>
+      item.triggerKeywords.some((k: string) => textLower.includes(k))
     );
 
     if (matchedReplies.length === 0) {
@@ -23,7 +23,7 @@ export const useLiveCommentDirector = (threadId: string, onReplyArrived?: (reply
     }
 
     // Deliver matched replies sequentially with delays
-    matchedReplies.forEach((template, index) => {
+    matchedReplies.forEach((template: AuthoredReplyTemplate, index: number) => {
       const delay = (template.delayMs || 3200) + index * 2500;
       setTimeout(() => {
         const replyPost: CommunityPost = {

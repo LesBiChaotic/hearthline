@@ -77,7 +77,7 @@ export const CreaturesPage: React.FC = () => {
 
             <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between">
               <span className="text-xs font-mono text-stone-400">
-                {c.sightings.length} Sightings Linked
+                {(c.sightings || []).length} Sightings Linked
               </span>
               <Link
                 to={`/creatures/${c.id}`}

@@ -138,10 +138,15 @@ export interface CreatureEntry {
   witnessVariation: string[];
   relatedLegends: string[];
   media: string[];
-  sightings: string[];
-  confidence: number;
-  disputed: boolean;
+  sightings?: string[];
+  confidence?: number;
+  disputed?: boolean;
   compositeDesignation?: 'INDEX-ONE' | 'THE_COMPOSITE' | 'THE_COUNTRY_BODY' | 'THE_HOLLOW_MAN';
+  skepticalAnalysis?: string;
+  firstRecordedDate?: string;
+  habitat?: string;
+  status?: string;
+  anatomicalCorrespondence?: AnatomicalZone;
   storyTier?: number;
 }
 

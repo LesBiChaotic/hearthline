@@ -8,6 +8,7 @@ import { mockCreatures } from '../../mockData/creatures';
 import { mockSightings } from '../../mockData/sightings';
 import { mockThreads } from '../../mockData/communityData';
 import { mockArchiveItems } from '../../mockData/legacyArchives';
+import { mockHelpArticles } from '../../mockData/helpAndSystemData';
 import { Search, X, MapPin, BookOpen, Eye, Radio, MessagesSquare, Archive, ArrowRight } from 'lucide-react';
 
 export const GlobalSearchModal: React.FC = () => {
@@ -108,6 +109,21 @@ export const GlobalSearchModal: React.FC = () => {
             type: 'Archive',
             link: `/archive`,
             icon: Archive
+          });
+        }
+      });
+    }
+
+    if (filterType === 'all' || filterType === 'help') {
+      mockHelpArticles.forEach(h => {
+        if (h.title.toLowerCase().includes(q) || h.content.toLowerCase().includes(q) || h.summary.toLowerCase().includes(q)) {
+          items.push({
+            id: h.id,
+            title: h.title,
+            subtitle: `${h.category} • By ${h.author}`,
+            type: 'Help & Methodology',
+            link: `/about`,
+            icon: BookOpen
           });
         }
       });
