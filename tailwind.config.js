@@ -24,6 +24,34 @@ export default {
         mono: ['var(--font-mono)', 'monospace'],
       },
       colors: {
+        stone: {
+          50: '#FBFAF6',   // Light Surface
+          100: '#F3F1EA',  // Light Canvas
+          200: '#E9E6DC',  // Light Secondary
+          300: '#D6D3C9',
+          400: '#A8ADA5',  // Dark Muted
+          500: '#6F756E',  // Light Muted
+          600: '#526B73',  // Slate / Info
+          700: '#232C27',  // Dark Secondary
+          800: '#1A211D',  // Dark Surface
+          900: '#1D2420',  // Light Text
+          950: '#121714',  // Dark Canvas
+        },
+        emerald: {
+          500: '#78A28C',  // Dark Green
+          600: '#315A49',  // Light Green
+          700: '#224033',
+        },
+        rose: {
+          500: '#C38368',  // Dark Rust
+          600: '#9A5E45',  // Light Rust
+        },
+        amber: {
+          500: '#C2A068',  // Dark Ochre
+          600: '#A98347',  // Light Ochre
+          700: '#8A6832',
+        },
+        // We can leave legacy hearth/archive for the specific legacy mini-games if used
         hearth: {
           50: '#fbf9f5',
           100: '#f5f0e6',
@@ -45,14 +73,23 @@ export default {
           crimson: '#8b2626',
           slate: '#2c3338',
           dark: '#121417',
-          panel: '#1a1d21',
-          border: '#2a2f35',
+          panel: '#1A211D', // Map to surface
+          border: '#232C27', // Map to secondary
         }
       },
+      borderRadius: {
+        'xl': '12px',
+        '2xl': '16px',
+        '3xl': '20px',
+      },
       boxShadow: {
-        'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
-        'elevation': '0 4px 14px 0 rgba(0, 0, 0, 0.08)',
-        'modal': '0 10px 30px 0 rgba(0, 0, 0, 0.25)',
+        'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        'elevation': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+        'modal': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+      },
+      transitionDuration: {
+        '160': '160ms',
+        '220': '220ms',
       }
     },
   },

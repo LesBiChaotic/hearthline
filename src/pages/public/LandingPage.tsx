@@ -2,262 +2,258 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { mockTowns } from '../../mockData/towns';
 import { mockLegends } from '../../mockData/legends';
-import { mockThreads } from '../../mockData/communityData';
 import { useStoryArg } from '../../context/StoryArgContext';
 import { useSound } from '../../context/SoundContext';
 import {
   Map,
   BookOpen,
-  MessagesSquare,
-  ShieldCheck,
   ArrowRight,
-  Sparkles,
-  Compass,
-  Radio,
-  FileText,
-  AlertCircle
+  UserPlus,
+  LogIn,
+  Search,
+  BookMarked
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
   const { storyTier, activeEnding, finalTelemetry, storyFlags } = useStoryArg();
   const { playUiSound } = useSound();
-  const [selectedLegendIndex, setSelectedLegendIndex] = useState(0);
-
-  const activeLegend = mockLegends[selectedLegendIndex] || mockLegends[0];
+  
   const hasGreywakeUnlocked = storyFlags.includes('FLAG_CORRIDOR_ALIGNED') || storyTier >= 4;
 
   return (
-    <div className="space-y-12 pb-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-stone-100 to-amber-50/40 dark:from-stone-900 dark:to-stone-950 border border-stone-200 dark:border-stone-800 p-6 sm:p-12 shadow-subtle">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs font-mono font-medium border border-amber-500/20">
-            <Sparkles size={13} />
-            <span>2026 Living Folklore Atlas & Archival Concordance</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-stone-900 dark:text-stone-100 tracking-tight leading-[1.15]">
-            Every place remembers something.
-          </h1>
-
-          <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed font-sans max-w-2xl">
-            A collaborative map and open research archive for regional oral history, roadside encounters, cadastre anomalies, and disputed folklore across thirty contiguous townships.
-          </p>
-
-          {/* Core Principle Badge / Stage 6 Quote Evolution */}
-          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-stone-900/70 border border-stone-200 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300 font-serif italic max-w-xl">
-            {storyTier >= 6
-              ? '"They\'re starting to describe the same thing."'
-              : '"A story can matter without being literally true."'}
-          </div>
-
-          {/* Stage 4: Greywake search tag pill if unlocked */}
-          {hasGreywakeUnlocked && (
-            <div className="flex items-center gap-2 text-xs font-mono text-stone-500">
-              <span>Recent Search Coordinates:</span>
-              <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">
-                Greywake Tidal Basin (44.2 km Baseline)
-              </span>
+    <div className="space-y-16 pb-16 w-full">
+      {/* Hero Section - 44/56 Desktop Split */}
+      <section className="flex flex-col lg:flex-row gap-8 lg:gap-12 min-h-[85vh] lg:h-[700px]">
+        {/* Left 44%: Typography & Actions */}
+        <div className="w-full lg:w-[44%] flex flex-col justify-center space-y-8 px-4 sm:px-8 lg:pr-8 py-8 lg:py-0">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 text-emerald-600 dark:text-emerald-500 font-serif">
+              {/* Logo Mark */}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M4 20 L8 12 L16 12 L20 4" />
+                <path d="M12 4 L12 8" />
+                <path d="M12 16 L12 20" />
+              </svg>
+              <span className="font-bold tracking-widest uppercase text-xs">Hearthline</span>
             </div>
-          )}
+            
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-stone-900 dark:text-stone-100 leading-[1.1] tracking-tight">
+              Every place remembers something.
+            </h1>
+            
+            <p className="text-lg text-stone-600 dark:text-stone-400 font-sans leading-relaxed max-w-md">
+              Map the stories people tell about where they live. A collaborative digital folklore atlas and archival repository.
+            </p>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="space-y-3 pt-4">
             <Link
-              to="/atlas"
-              onClick={() => playUiSound('pin')}
-              className="px-5 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-elevation transition-all flex items-center gap-2"
+              to="/signup"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 font-semibold text-sm shadow-elevation hover:-translate-y-[2px] transition-all duration-220 flex items-center justify-center sm:inline-flex gap-2"
             >
-              <Map size={16} />
-              Open Coordinate Atlas
+              <UserPlus size={18} />
+              Create Local Profile
             </Link>
+            
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/atlas"
+                onClick={() => playUiSound('pin')}
+                className="flex-1 px-6 py-3.5 rounded-xl bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-semibold text-sm border border-stone-200 dark:border-stone-700 shadow-subtle hover:-translate-y-[2px] hover:border-emerald-600/50 transition-all duration-220 flex items-center justify-center gap-2"
+              >
+                <Map size={18} />
+                Browse Public Atlas
+              </Link>
+              
+              <Link
+                to="/login"
+                className="flex-1 px-6 py-3.5 rounded-xl bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 font-semibold text-sm hover:text-stone-900 dark:hover:text-stone-100 transition-colors flex items-center justify-center gap-2"
+              >
+                <LogIn size={18} />
+                Sign In
+              </Link>
+            </div>
+          </div>
 
-            <Link
-              to="/legends"
-              onClick={() => playUiSound('open')}
-              className="px-5 py-3 rounded-xl bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 font-semibold text-xs sm:text-sm border border-stone-200 dark:border-stone-700 transition-all flex items-center gap-2"
-            >
-              <BookOpen size={16} />
-              Browse Oral Legends
-            </Link>
-
-            <Link
-              to="/login"
-              className="px-4 py-3 rounded-xl text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 text-xs font-semibold"
-            >
-              Visitor Sign In →
-            </Link>
+          {/* Evolving Core Quote */}
+          <div className="pt-8 border-t border-stone-200 dark:border-stone-800">
+            <div className="text-sm font-serif italic text-stone-500 dark:text-stone-400 border-l-2 border-amber-500/50 pl-4 py-1">
+              {storyTier >= 6
+                ? '"They\'re starting to describe the exact same thing."'
+                : '"A story can matter without being literally true."'}
+            </div>
           </div>
         </div>
 
-        {/* Hero Decorative Silhouette Visual (Story Reactive with Negative Space Face at Stage 8) */}
-        <div className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 opacity-15 dark:opacity-25 pointer-events-none select-none">
-          <svg width="220" height="220" viewBox="0 0 200 200" fill="none" stroke="currentColor" className="text-stone-800 dark:text-stone-200">
-            {/* Rigid coat outline */}
-            <path d="M 100 40 L 70 90 L 50 180 L 150 180 L 130 90 Z" strokeWidth="2" strokeDasharray={activeEnding === 'ENDING_B_FACE' || storyTier >= 5 ? 'none' : '4 3'} />
-            {/* High collar with pins */}
-            <path d="M 85 45 L 85 20 L 115 20 L 115 45 Z" strokeWidth="2.5" />
-            <circle cx="89" cy="30" r="1.5" fill="currentColor" />
-            <circle cx="111" cy="30" r="1.5" fill="currentColor" />
-            {/* Head oval / Face vector */}
-            {activeEnding === 'ENDING_B_FACE' ? (
-              <g>
-                <ellipse cx="100" cy="22" rx="14" ry="18" strokeWidth="2" fill="currentColor" fillOpacity="0.1" />
-                <path d="M 94 20 Q 100 24 106 20" strokeWidth="1.5" />
-                <circle cx="95" cy="16" r="1.5" fill="currentColor" />
-                <circle cx="105" cy="16" r="1.5" fill="currentColor" />
-              </g>
-            ) : activeEnding === 'ENDING_A_FRAGMENT' ? (
-              <g>
-                {/* Separated regional clusters */}
-                <ellipse cx="92" cy="22" rx="6" ry="12" strokeWidth="1.5" strokeDasharray="2 2" />
-                <ellipse cx="108" cy="22" rx="6" ry="12" strokeWidth="1.5" strokeDasharray="2 2" />
-              </g>
-            ) : (
-              <ellipse cx="100" cy="22" rx="14" ry="18" strokeWidth="1.5" strokeDasharray="3 3" />
-            )}
-            {/* 44.2km baseline axis */}
-            <line x1="20" y1="180" x2="180" y2="40" strokeWidth="1" strokeOpacity="0.4" />
+        {/* Right 56%: Map Preview Canvas */}
+        <div className="w-full lg:w-[56%] relative bg-stone-200 dark:bg-[#151a17] rounded-none lg:rounded-l-3xl border-y lg:border-y-0 lg:border-l border-stone-300 dark:border-stone-800 overflow-hidden min-h-[400px] shadow-inner">
+          {/* Topographic Background */}
+          <div className="absolute inset-0 opacity-20 dark:opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)', backgroundSize: '32px 32px' }} />
+          
+          <svg className="absolute inset-0 w-full h-full text-emerald-900/10 dark:text-emerald-500/10" preserveAspectRatio="none">
+            <path d="M0,100 Q150,150 250,50 T500,100 T800,50" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M0,200 Q200,250 350,150 T600,200 T1000,150" fill="none" stroke="currentColor" strokeWidth="1" />
+            <path d="M100,0 L150,400" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" />
           </svg>
+
+          {/* Fictional Map Focus Markers */}
+          <div className="absolute top-[20%] left-[30%] flex flex-col items-center">
+            <div className="w-3 h-3 rounded-full border-2 border-emerald-600 bg-white dark:bg-stone-900 shadow-sm" />
+            <span className="mt-1 text-[10px] font-mono text-stone-600 dark:text-stone-400 bg-white/80 dark:bg-stone-900/80 px-1 rounded">Blackwood</span>
+          </div>
+
+          <div className="absolute bottom-[30%] right-[25%] flex flex-col items-center">
+            <div className="w-3 h-3 rounded-full border-2 border-amber-600 bg-white dark:bg-stone-900 shadow-sm" />
+            <span className="mt-1 text-[10px] font-mono text-stone-600 dark:text-stone-400 bg-white/80 dark:bg-stone-900/80 px-1 rounded">Oakhaven</span>
+          </div>
+
+          {/* Story Reactive Silhouette (Stage 8) */}
+          {(activeEnding === 'ENDING_B_FACE' || storyTier >= 8) && (
+            <svg className="absolute inset-0 w-full h-full text-stone-900 dark:text-stone-100 opacity-5 pointer-events-none">
+              <path d="M300,50 C400,50 450,150 450,300 C450,450 350,550 300,600 C250,550 150,450 150,300 C150,150 200,50 300,50 Z" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          )}
+
+          {/* Floating Folklore Cards */}
+          <div className="absolute top-12 right-8 w-64 bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm border border-stone-200 dark:border-stone-700 p-4 rounded-2xl shadow-elevation hidden sm:block transition-transform hover:-translate-y-1 duration-220">
+            <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-500 mb-1 uppercase tracking-wider">Recent Sighting</div>
+            <div className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100 mb-2">The High-Coat</div>
+            <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2">"It stood by the treeline. Taller than a man, wrapped in what looked like heavy canvas..."</p>
+          </div>
+
+          <div className="absolute bottom-16 left-8 w-72 bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm border border-stone-200 dark:border-stone-700 p-4 rounded-2xl shadow-elevation hidden md:block transition-transform hover:-translate-y-1 duration-220">
+            <div className="text-[10px] font-mono text-amber-600 dark:text-amber-500 mb-1 uppercase tracking-wider">Historical Record</div>
+            <div className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100 mb-2">1997 Corridor Anomaly</div>
+            <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2">Multiple triangulated reports matching the acoustic profile recorded near Townmouth.</p>
+          </div>
         </div>
       </section>
 
       {/* Terminal Telemetry Banner if Ending Reached */}
       {activeEnding !== 'NONE' && (
-        <section className="p-6 rounded-2xl bg-stone-950 text-stone-100 border border-amber-900/60 font-mono text-xs space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2">
-            <span className="text-amber-400 font-bold">SYNTHESIS TERMINAL TELEMETRY</span>
-            <span className="text-stone-400">ACTIVE STATE: {activeEnding}</span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[11px]">
-            <div>
-              <div className="text-stone-500">CONVERGENCE:</div>
-              <div className="text-base font-bold text-amber-400">{finalTelemetry.convergenceRate}</div>
+        <section className="px-4 sm:px-8 max-w-[1600px] mx-auto">
+          <div className="p-6 rounded-2xl bg-stone-900 dark:bg-[#0b0e0c] text-stone-100 border border-amber-900/60 font-mono text-xs space-y-4 shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+              <span className="text-amber-500 font-bold">SYNTHESIS TERMINAL TELEMETRY</span>
+              <span className="text-stone-500">ACTIVE STATE: {activeEnding}</span>
             </div>
-            <div>
-              <div className="text-stone-500">ANATOMICAL CONSISTENCY:</div>
-              <div className="text-base font-bold text-stone-200">{finalTelemetry.anatomicalConsistency}</div>
-            </div>
-            <div>
-              <div className="text-stone-500">FACIAL CONSISTENCY:</div>
-              <div className="text-base font-bold text-emerald-400">{finalTelemetry.facialConsistency}</div>
-            </div>
-            <div>
-              <div className="text-stone-500">REPORTS CONTRADICTING:</div>
-              <div className="text-base font-bold text-rose-400">{finalTelemetry.reportsContradicting} / {finalTelemetry.newReportsCount}</div>
-            </div>
-          </div>
-          <div className="p-3 rounded-lg bg-stone-900 border border-stone-800 text-stone-300">
-            <div className="italic">"{finalTelemetry.lastCommunityPost}"</div>
-            <div className="text-amber-400 mt-1 font-bold">— @jonah_p: "{finalTelemetry.lastReply}"</div>
-          </div>
-        </section>
-      )}
-
-      {/* Regional Cadastres Preview */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100">
-              The 30 Regional Cadastres
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 font-sans mt-0.5">
-              Explore interconnected townships, surveyor triangulation benchmarks, and reported sightings.
-            </p>
-          </div>
-          <Link
-            to="/atlas"
-            className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1"
-          >
-            Full Atlas View <ArrowRight size={14} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {mockTowns.slice(0, 4).map(town => (
-            <Link
-              key={town.id}
-              to={`/atlas/town/${town.id}`}
-              className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle hover:border-amber-600/80 transition-all space-y-2 group"
-            >
-              <div className="flex items-center justify-between text-xs font-mono text-stone-400">
-                <span>{town.region.split('(')[0]}</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[11px]">
+              <div>
+                <div className="text-stone-500 mb-1">CONVERGENCE:</div>
+                <div className="text-base font-bold text-amber-500">{finalTelemetry.convergenceRate}</div>
               </div>
-              <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
-                {town.name}
-              </h3>
-              <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2 leading-relaxed font-sans">
-                {town.summary}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Stage 7: Neutral Unresolved Cluster Placeholder */}
-      {storyTier >= 7 && (
-        <section className="p-5 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-xs font-mono flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping" />
-            <span className="font-bold text-stone-900 dark:text-stone-100">
-              UNRESOLVED CLUSTER (Inter-Parish Coordinate Anomaly)
-            </span>
+              <div>
+                <div className="text-stone-500 mb-1">ANATOMICAL CONSISTENCY:</div>
+                <div className="text-base font-bold text-stone-200">{finalTelemetry.anatomicalConsistency}</div>
+              </div>
+              <div>
+                <div className="text-stone-500 mb-1">FACIAL CONSISTENCY:</div>
+                <div className="text-base font-bold text-emerald-500">{finalTelemetry.facialConsistency}</div>
+              </div>
+              <div>
+                <div className="text-stone-500 mb-1">REPORTS CONTRADICTING:</div>
+                <div className="text-base font-bold text-rose-500">{finalTelemetry.reportsContradicting} / {finalTelemetry.newReportsCount}</div>
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#131815] border border-stone-800 text-stone-300 mt-2">
+              <div className="italic">"{finalTelemetry.lastCommunityPost}"</div>
+              <div className="text-amber-500 mt-2 font-bold">— @jonah_p: "{finalTelemetry.lastReply}"</div>
+            </div>
           </div>
-          <span className="text-stone-500">Awaiting Pattern Lab Classification</span>
         </section>
       )}
 
-      {/* Rotating Featured Legend Corpus (Stage 2 shows duplicate local names) */}
-      <section className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 dark:border-stone-800 pb-4">
-          <div>
-            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold">
-              FEATURED LORE ENTRY
-            </span>
-            <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-1">
-              {activeLegend.title}
-            </h2>
-            <div className="text-xs font-mono text-stone-500 mt-0.5">
-              First Recorded: {activeLegend.firstRecorded} • Regional Names: {activeLegend.localNames.slice(0, 3).join(', ')}
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 space-y-16">
+        {/* Featured Towns */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-4">
+            <div>
+              <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100">Regional Cadastres</h2>
+              <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">Explore interconnected townships and recorded anomalies.</p>
             </div>
+            <Link to="/atlas" className="text-sm font-semibold text-emerald-700 dark:text-emerald-500 hover:text-emerald-800 dark:hover:text-emerald-400 flex items-center gap-1 transition-colors">
+              Full Atlas <ArrowRight size={16} />
+            </Link>
           </div>
-
-          <div className="flex items-center gap-1.5 self-start sm:self-auto overflow-x-auto max-w-full pb-1">
-            {mockLegends.slice(0, 6).map((l, idx) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setSelectedLegendIndex(idx)}
-                className={`px-3 py-1 text-xs font-mono rounded-lg whitespace-nowrap transition-colors ${
-                  selectedLegendIndex === idx
-                    ? 'bg-amber-700 text-white font-bold'
-                    : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200'
-                }`}
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {mockTowns.slice(0, 4).map(town => (
+              <Link
+                key={town.id}
+                to={`/atlas/town/${town.id}`}
+                className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle hover:shadow-elevation hover:-translate-y-1 transition-all duration-220 group flex flex-col h-full"
               >
-                {/* Stage 2 displays localized naming variation */}
-                {storyTier >= 2 && idx === 0 ? 'The High-Coat' : storyTier >= 2 && idx === 1 ? 'Turn-Collar' : `Legend #${idx + 1}`}
-              </button>
+                <div className="text-[10px] font-mono text-stone-500 dark:text-stone-400 mb-2 uppercase tracking-wider">
+                  {town.region.split('(')[0]}
+                </div>
+                <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-500 transition-colors mb-2">
+                  {town.name}
+                </h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 line-clamp-3 leading-relaxed flex-1">
+                  {town.summary}
+                </p>
+                <div className="mt-4 pt-4 border-t border-stone-100 dark:border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
+                  <span>{town.legends.length} Legends</span>
+                  <span>{town.sightings.length} Reports</span>
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="space-y-4">
-          <p className="text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-sans">
-            {activeLegend.fullText.slice(0, 450)}...
-          </p>
-
-          <div className="flex justify-between items-center pt-2">
-            <span className="text-xs font-mono text-stone-400">
-              {activeLegend.sources.length} Archival Citations • {activeLegend.rules.length} Traditional Rules
-            </span>
-            <Link
-              to={`/legends/${activeLegend.id}`}
-              className="px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-700 hover:text-white text-stone-900 dark:text-stone-100 text-xs font-semibold transition-colors flex items-center gap-1"
-            >
-              Read Full Legend Dossier <ArrowRight size={14} />
+        {/* Recently Added Legends */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-4">
+            <div>
+              <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100">Oral Collections</h2>
+              <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">Recently transcribed interviews and field recordings.</p>
+            </div>
+            <Link to="/legends" className="text-sm font-semibold text-emerald-700 dark:text-emerald-500 hover:text-emerald-800 flex items-center gap-1 transition-colors">
+              Browse Directory <ArrowRight size={16} />
             </Link>
           </div>
-        </div>
-      </section>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            {mockLegends.slice(0, 3).map((legend, idx) => (
+              <div key={legend.id} className="p-6 rounded-2xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-700 flex flex-col h-full">
+                <div className="flex items-center gap-2 mb-3">
+                  <BookMarked size={16} className="text-rose-600 dark:text-rose-500" />
+                  <span className="text-[10px] font-mono text-stone-500 uppercase tracking-wider">Reference {legend.id}</span>
+                </div>
+                <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100 mb-3">
+                  {storyTier >= 2 && idx === 0 ? 'The High-Coat' : legend.title}
+                </h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 line-clamp-4 leading-relaxed mb-6 flex-1">
+                  {legend.fullText}
+                </p>
+                <Link to={`/legends/${legend.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-stone-900 dark:text-stone-100 hover:text-amber-700 dark:hover:text-amber-500 transition-colors">
+                  Read Full Text <ArrowRight size={14} />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works / Methodology */}
+        <section className="bg-emerald-900 dark:bg-[#101c15] rounded-3xl p-8 sm:p-12 text-stone-100 shadow-elevation overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-800/30 dark:bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          
+          <div className="relative z-10 max-w-2xl space-y-6">
+            <h2 className="text-3xl font-serif font-bold text-white">Methodology & Ethics</h2>
+            <p className="text-emerald-100/80 leading-relaxed">
+              Hearthline employs a multi-disciplinary approach to regional folklore. We do not verify the literal truth of anomalies; rather, we index the consistency of the human experience across geographic and temporal bounds.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <Link to="/methodology" className="px-6 py-3 rounded-xl bg-white text-emerald-900 font-semibold text-sm hover:bg-stone-100 transition-colors inline-flex justify-center items-center">
+                Read Publication Guide
+              </Link>
+              <Link to="/about" className="px-6 py-3 rounded-xl bg-emerald-800/50 text-white font-semibold text-sm border border-emerald-700 hover:bg-emerald-800 transition-colors inline-flex justify-center items-center">
+                About the Archive
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 };
