@@ -1,10 +1,25 @@
 export type StoryTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
+export type StoryEnding = 'NONE' | 'ENDING_A_FRAGMENT' | 'ENDING_B_FACE' | 'ENDING_C_UNRESOLVED' | 'ENDING_D_FALSE_CONTRADICTION';
+
 export type StoryAccessMode = 'spoiler-free' | 'lore-preview' | 'full-access';
 
 export type ThemeMode = 'light' | 'dark' | 'device';
 
 export type FontMode = 'hearthline' | 'device';
+
+export type AnatomicalZone =
+  | 'left_hand_tactile'
+  | 'ribs_breathing'
+  | 'throat_vocal'
+  | 'teeth_feeding'
+  | 'auditory_caves'
+  | 'spine_road'
+  | 'circulatory_reservoir'
+  | 'right_arm_mill'
+  | 'cranial_boundary'
+  | 'eyes_urban'
+  | 'face_unindexed_greywake';
 
 export interface VisitorAvatar {
   iconStyle: 'geometric' | 'folk-seal' | 'sketch' | 'field-mark' | 'monogram';
@@ -58,6 +73,8 @@ export interface Town {
   populationText: string;
   summary: string;
   history: string;
+  anatomicalCorrespondence: AnatomicalZone;
+  anatomicalRoleDescription: string;
   localLegends: string[];
   creatures: string[];
   rituals: string[];
@@ -95,6 +112,7 @@ export interface Legend {
   summary: string;
   fullText: string;
   rules: string[];
+  operationalInstructionNote?: string;
   variants: LegendVariant[];
   sources: SourceCitation[];
   sightings: string[];
@@ -103,6 +121,7 @@ export interface Legend {
   contradictionNotes: string[];
   relatedEntries: string[];
   patternFlags: string[];
+  anatomicalPart?: AnatomicalZone;
   storyTier?: number;
 }
 
@@ -122,6 +141,7 @@ export interface CreatureEntry {
   sightings: string[];
   confidence: number;
   disputed: boolean;
+  compositeDesignation?: 'INDEX-ONE' | 'THE_COMPOSITE' | 'THE_COUNTRY_BODY' | 'THE_HOLLOW_MAN';
   storyTier?: number;
 }
 
@@ -139,6 +159,7 @@ export interface Sighting {
   tags: string[];
   credibility: number;
   mediaIds: string[];
+  matchesComposite?: boolean;
 }
 
 export interface MediaArtifact {
@@ -213,11 +234,14 @@ export interface Contributor {
   postsCount: number;
   joinedDate: string;
   badges: string[];
+  isFounder?: boolean;
+  isStaff?: boolean;
+  isInactiveOrDisappeared?: boolean;
 }
 
 export interface ArchiveItem {
   id: string;
-  era: '1997' | '2001' | '2007' | '2014' | '2019' | 'greywake' | 'founders' | 'moderation';
+  era: '1997' | '1999' | '2001' | '2002' | '2003' | '2004' | '2007' | '2010' | '2014' | '2017' | '2019' | 'greywake' | 'founders' | 'moderation';
   title: string;
   author: string;
   date: string;
@@ -247,7 +271,7 @@ export interface PatternCluster {
 export interface AnatomyNode {
   id: string;
   label: string;
-  anatomicalPart: 'head' | 'eyes' | 'torso' | 'limbs' | 'hands' | 'posture' | 'surface' | 'interior';
+  anatomicalPart: AnatomicalZone;
   consensusPercentage: number;
   activeDescriptors: string[];
   conflictingDescriptors: string[];

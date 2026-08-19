@@ -19,12 +19,12 @@ export const useLiveCommentDirector = (threadId: string, onReplyArrived?: (reply
     );
 
     if (matchedReplies.length === 0) {
-      matchedReplies = authoredReplyLibrary.filter(item => item.triggerKeywords.includes('default'));
+      matchedReplies = [authoredReplyLibrary[0]];
     }
 
     // Deliver matched replies sequentially with delays
     matchedReplies.forEach((template, index) => {
-      const delay = template.delayMs + index * 2500;
+      const delay = (template.delayMs || 3200) + index * 2500;
       setTimeout(() => {
         const replyPost: CommunityPost = {
           id: `post-reply-${Date.now()}-${index}`,
@@ -35,7 +35,7 @@ export const useLiveCommentDirector = (threadId: string, onReplyArrived?: (reply
           authorAvatar: template.author.avatar,
           authorRole: template.author.role,
           createdAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
-          content: template.content,
+          content: template.contentTemplate(userContent),
           reactions: { agree: 2, insightful: 4 }
         };
 

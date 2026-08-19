@@ -1,218 +1,227 @@
-import { CommunityThread } from '../types';
+import { CommunityThread, CommunityPost } from '../types';
 
 export const mockRooms = [
-  { id: 'general', name: 'General Discussion', description: 'Cross-regional folklore theories, methodology, and platform announcements', icon: 'MessagesSquare', color: 'amber' },
-  { id: 'field-reports', name: 'Field Reports & Sightings', description: 'Firsthand observations, GPS benchmarks, and ongoing physical monitoring', icon: 'Compass', color: 'emerald' },
-  { id: 'archival', name: 'Archival Recoveries', description: 'Transcripts, census slips, scanned ledgers, and microfilm fragments', icon: 'BookOpen', color: 'blue' },
-  { id: 'linguistic', name: 'Linguistic & Dialect Analysis', description: 'Recurring phrases, dialect rhymes, verbal rules, and phrasing anomalies', icon: 'FileText', color: 'purple' },
-  { id: 'audio-media', name: 'Audio & Sensor Verification', description: 'Hydrophone captures, thermal frames, acoustic analysis, and spectrography', icon: 'Radio', color: 'rose' },
-  { id: 'town-mysteries', name: 'Town Mysteries & Local Cadastres', description: 'Disputed boundary lines, missing streets, and local parish contradictions', icon: 'MapPin', color: 'stone' }
+  { id: 'field-reports', name: 'Field Reports & Sighting Logs', description: 'Real-time observation notes, GPS coordinates, and raw witness testimonies from regional counties.' },
+  { id: 'archival', name: 'Archival & Document Recovery', description: 'Scans, microfilm transcripts, municipal surveyor logs, and estate record cross-referencing.' },
+  { id: 'linguistic', name: 'Linguistic & Oral History', description: 'Dialect maps, etymology of localized creature names, phonetic drift, and recording transcripts.' },
+  { id: 'audio-media', name: 'Audio, Hydrophones & Thermal Media', description: 'Spectral analysis of field audio, acoustic resonance tests in sinkholes, and thermal captures.' },
+  { id: 'town-mysteries', name: 'Township Lore & Boundary Studies', description: 'Parish border disputes, historical cadastre surveys, and municipal meeting minutes.' }
 ];
 
 export const mockThreads: CommunityThread[] = [
   {
-    id: 'thread-01',
-    roomId: 'field-reports',
-    title: 'Regarding the High-Collar observations between Ash River and Greywake (Winter 2025/2026)',
-    authorId: 'user-blythe-r',
-    authorName: 'Blythe R.',
-    authorHandle: 'blythe_greywake',
-    authorAvatar: 'eye',
-    authorRole: 'Field Researcher',
-    createdAt: '2026-01-14 14:22',
+    id: 'thread-hollow-man-origins',
+    roomId: 'town-mysteries',
+    title: 'The 2001 Townmouth Forum aphorism: "Every town has a hollow man"',
+    authorId: 'user-lucia-mendez',
+    authorName: 'Lucia Mendez',
+    authorHandle: 'luciawalkshome',
+    authorAvatar: 'radio',
+    authorRole: 'Top Contributor',
+    createdAt: '2026-01-14 11:20',
     pin: true,
-    tags: ['ash-river', 'greywake', 'high-collar', 'cadastre', 'boundary'],
-    postCount: 6,
-    excerpt: 'I have compiled seventeen GPS-tagged sightings from the Route 9 bypass. What concerns me is not the frequency of sightings, but the narrowing distance between the observer and the figure...',
+    tags: ['hollow-man', 'townmouth', 'archive-history', 'convergence'],
+    postCount: 4,
+    excerpt: 'Looking back through the 2001 Townmouth message board dumps, that famous quote wasn\'t a spooky slogan—it started as a bitter joke between two moderators trying to categorize 40+ contradictory roadside figures.',
     posts: [
       {
-        id: 'post-01-1',
-        threadId: 'thread-01',
-        authorId: 'user-blythe-r',
-        authorName: 'Blythe R.',
-        authorHandle: 'blythe_greywake',
-        authorAvatar: 'eye',
-        authorRole: 'Field Researcher',
-        createdAt: '2026-01-14 14:22',
-        content: `I have compiled seventeen GPS-tagged sightings from the Route 9 bypass between November and January.
+        id: 'post-hm-01',
+        threadId: 'thread-hollow-man-origins',
+        authorId: 'user-lucia-mendez',
+        authorName: 'Lucia Mendez',
+        authorHandle: 'luciawalkshome',
+        authorAvatar: 'radio',
+        authorRole: 'Top Contributor',
+        createdAt: '2026-01-14 11:20',
+        content: `I was going through the archived HTML dumps from the 2001 Townmouth board. That recurring phrase—"Every town has a hollow man. You just haven't worked out which story is his"—wasn't coined as a myth. It was posted by Jonah Pell after an argument with Celia Rusk about why 41 different parish stories shared identical button spacing and gait descriptions.
 
-What concerns me is not the frequency of sightings, but the narrowing distance between the observer and the figure. In 1997 (Backroad forum archives), the average reported sighting distance was 120 paces (approx 90 meters). By 2014, it was 45 meters.
-
-During my observation on Jan 8th at the Mile 11 culvert, the subject was 18 paces away. The fabric of the coat collar is no longer described as "blurry" or "ill-defined." It has crisp weave patterns, four brass pins with round heads, and visible vertical stitching.
-
-Has anyone in Oakhaven or Black Hollow noticed this increased physical resolution?`,
-        reactions: { 'agree': 14, 'insightful': 22, 'disturbed': 19 }
+Celia wanted to keep every town's description strictly separated in the index. Jonah wanted to merge them into a single taxon. Has anyone noticed that the more we cross-reference these entries, the more the current witness reports sound identical?`,
+        reactions: { agree: 18, insightful: 24, disturbed: 12 },
+        userReactions: []
       },
       {
-        id: 'post-01-2',
-        threadId: 'thread-01',
-        authorId: 'user-dr-sean-albright',
-        authorName: 'Dr. Sean Albright',
-        authorHandle: 'salbright_geo',
-        authorAvatar: 'compass',
-        authorRole: 'Lead Geologist',
-        createdAt: '2026-01-14 15:08',
-        content: `Blythe, look at the 1902 glass plate from Oakhaven (media-oh-photo-01). If you run edge-detection filtering across the shadow boundary, the contour is jagged and inconsistent with an optical shadow.
-
-In my thermal scans from Black Hollow Shaft 4 (media-bh-photo-01), the perimeter of the torso is knife-edge sharp. The data is becoming less noisy over time. In statistics, this usually means an increasing sample size, but here it feels like the physical object is conforming to the documentation.`,
-        reactions: { 'agree': 9, 'insightful': 15 }
+        id: 'post-hm-02',
+        threadId: 'thread-hollow-man-origins',
+        authorId: 'user-eamon-price',
+        authorName: 'Eamon Price',
+        authorHandle: 'skepticaleamon',
+        authorAvatar: 'feather',
+        authorRole: 'Staff Moderator',
+        createdAt: '2026-01-14 12:45',
+        content: `Let's be careful with confirmation bias here. When folklorists create standardized questionnaires, witnesses naturally adopt the vocabulary of the interviewer. The 'Hollow Man' is an artifact of taxonomy, not a physical being assembling in the woods.`,
+        reactions: { agree: 14, insightful: 8, disturbed: 2 },
+        userReactions: []
       },
       {
-        id: 'post-01-3',
-        threadId: 'thread-01',
-        authorId: 'user-elena-vance',
-        authorName: 'Elena Vance',
-        authorHandle: 'evance_archive',
+        id: 'post-hm-03',
+        threadId: 'thread-hollow-man-origins',
+        authorId: 'user-mireya-solis',
+        authorName: 'Mireya Solis',
+        authorHandle: 'archive_mireya',
         authorAvatar: 'lantern',
-        authorRole: 'Staff Archivist',
-        createdAt: '2026-01-14 16:45',
-        content: `Reminder from moderation: please keep theoretical speculation grounded in verifiable ledger citations.
+        authorRole: 'Board Emeritus',
+        createdAt: '2026-01-14 14:02',
+        content: `Eamon, Celia's warning was very specific: "We are not cataloguing variations; we are maintaining them. Keep the elbow rural. Never let the coast meet the mines."
 
-That said, I cross-checked the 1874 Greywake Gazette clipping. The author Heinrich Vane was not a folklorist; he was the head timber scaler. Scalers were trained to measure board-feet to the eighth of an inch. His description of the collar matches modern reports to within 2 millimeters.`,
-        reactions: { 'insightful': 11 }
-      },
-      {
-        id: 'post-01-4',
-        threadId: 'thread-01',
-        authorId: 'user-marcus-zhou',
-        authorName: 'Marcus Zhou',
-        authorHandle: 'm_zhou_cadastre',
-        authorAvatar: 'branch',
-        authorRole: 'Cartographer',
-        createdAt: '2026-01-14 18:20',
-        content: `I plotted Blythe's seventeen coordinates in QGIS against the 1888 triangulation benchmarks. All 17 points lie on the exact line of sight between the Needle Point sea stack and the Black Hollow portal.
-
-It's a single straight geometric corridor 44.2 kilometers long. It doesn't follow roads or riverbanks; it cuts through farm fields and forest tracts.`,
-        reactions: { 'agree': 18, 'disturbed': 12 }
-      },
-      {
-        id: 'post-01-5',
-        threadId: 'thread-01',
-        authorId: 'user-sarah-holloway',
-        authorName: 'Sarah Holloway',
-        authorHandle: 'holloway_tales',
-        authorAvatar: 'folk-seal',
-        authorRole: 'Oral Historian',
-        createdAt: '2026-01-14 20:11',
-        content: `Old Mrs. Callow in Ash River has a nursery rhyme she taught her grandchildren in the 1960s:
-"One pace for the stone, two paces for the tree, three paces for the coat that looks at thee."
-
-She always insisted the rhyme must end on the third pace, never the fourth.`,
-        reactions: { 'disturbed': 8, 'insightful': 6 }
+The old folklore taboos (never draw him whole, never tell the miller what the ditch man looks like) were operational rules. When you merge duplicate entries in a database, you resolve the contradiction that was keeping the thing dispersed.`,
+        reactions: { agree: 31, insightful: 45, disturbed: 28 },
+        userReactions: []
       }
     ]
   },
   {
-    id: 'thread-02',
-    roomId: 'audio-media',
-    title: 'Analysis of the 5-stroke acoustic pattern across Greywake Sluice and Kettle Lake',
-    authorId: 'user-tariq-chen',
-    authorName: 'Tariq Chen',
-    authorHandle: 'tariq_hydro',
-    authorAvatar: 'spiral',
-    authorRole: 'Acoustics Lead',
-    createdAt: '2026-01-10 11:30',
-    pin: false,
-    tags: ['kettle-lake', 'greywake', 'hydrophone', 'percussion', 'five-taps'],
-    postCount: 3,
-    excerpt: 'The acoustic recordings from Spillway 3 in Greywake and the central Kettle Lake hydrophone show identical cadence (1.05s intervals, 5 beats per cycle)...',
-    posts: [
-      {
-        id: 'post-02-1',
-        threadId: 'thread-02',
-        authorId: 'user-tariq-chen',
-        authorName: 'Tariq Chen',
-        authorHandle: 'tariq_hydro',
-        authorAvatar: 'spiral',
-        authorRole: 'Acoustics Lead',
-        createdAt: '2026-01-10 11:30',
-        content: `I aligned the hydrophone waveform from Greywake Sluice Gate 3 (recorded Oct 2024) against the underwater probe recording from Kettle Lake (July 2024).
-
-Both recordings feature five sharp metallic transients spaced exactly 1.05 seconds apart, followed by a 5-second silence and a low harmonic sweep at 440 Hz.
-
-What makes this impossible from an acoustic engineering perspective is that the Greywake gate is solid cast iron, while the Kettle Lake probe was in open water over timber poles. The material resonance should be completely different, yet the spectral timbre is indistinguishable.`,
-        reactions: { 'insightful': 19, 'agree': 8 }
-      },
-      {
-        id: 'post-02-2',
-        threadId: 'thread-02',
-        authorId: 'user-dr-sean-albright',
-        authorName: 'Dr. Sean Albright',
-        authorHandle: 'salbright_geo',
-        authorAvatar: 'compass',
-        authorRole: 'Lead Geologist',
-        createdAt: '2026-01-10 13:40',
-        content: `Tariq, have you compared the interval to the seismic velocity through the regional limestone bedrock? 1.05 seconds corresponds to the acoustic travel time across the 3.8-kilometer fault plane separating the two basins.`,
-        reactions: { 'insightful': 14 }
-      }
-    ]
-  },
-  {
-    id: 'thread-03',
+    id: 'thread-nine-day-2010',
     roomId: 'archival',
-    title: 'Founders\' Archive: Uncatalogued 1999 correspondence between Thaddeus Moore and County Surveyor',
-    authorId: 'user-elena-vance',
-    authorName: 'Elena Vance',
-    authorHandle: 'evance_archive',
-    authorAvatar: 'lantern',
-    authorRole: 'Staff Archivist',
-    createdAt: '2026-01-05 09:15',
+    title: 'The 2010 "Nine-Day Thread" and the removed national body map',
+    authorId: 'user-onebadmap',
+    authorName: 'One Bad Map',
+    authorHandle: 'onebadmap',
+    authorAvatar: 'compass',
+    authorRole: 'Cartographer',
+    createdAt: '2026-01-18 09:15',
     pin: false,
-    tags: ['founders', '1899', 'thaddeus-moore', 'survey', 'willow-frame'],
-    postCount: 2,
-    excerpt: 'We have digitized box 14-B from the State Archives containing Thaddeus Moore\'s original transit notes...',
+    tags: ['lantern-board', 'body-map', 'censorship', 'moderation'],
+    postCount: 3,
+    excerpt: 'On the 2007-2012 Lantern Board, there was a famous 9-day thread where users plotted recurring anatomy (ribs in Black Hollow, throat in Ash River, left hand in Greywake). Why was it wiped?',
     posts: [
       {
-        id: 'post-03-1',
-        threadId: 'thread-03',
-        authorId: 'user-elena-vance',
-        authorName: 'Elena Vance',
-        authorHandle: 'evance_archive',
-        authorAvatar: 'lantern',
-        authorRole: 'Staff Archivist',
-        createdAt: '2026-01-05 09:15',
-        content: `Digitized Box 14-B containing surveyor Thaddeus Moore's original 1899 notebooks.
+        id: 'post-nd-01',
+        threadId: 'thread-nine-day-2010',
+        authorId: 'user-onebadmap',
+        authorName: 'One Bad Map',
+        authorHandle: 'onebadmap',
+        authorAvatar: 'compass',
+        authorRole: 'Cartographer',
+        createdAt: '2026-01-18 09:15',
+        content: `In October 2010 on Lantern Board /f/, about thirty users compiled an anatomical map of the state based on 300+ local creature descriptions.
 
-One passage on page 42 is heavily underscored in red pencil:
-"The frame does not assemble itself from wood or iron. It gathers when the towns agree upon the boundary. If Oakhaven and Greywake agree upon the line, the figure receives its shoulders. If they dispute the river crossing, the waist dissolves."
+Flooded northern towns = tactile left hand.
+Mining belt = ribs/breathing.
+Railway corridor = throat.
+Orchard belt = teeth/feeding.
+Coastal caves = ears.
+Old road = spine.
 
-This is the earliest known written hypothesis linking communal folklore consensus directly to anatomical manifestation.`,
-        reactions: { 'insightful': 27, 'disturbed': 16 }
+On day 9, the thread was deleted without explanation. That night, three separate moderator accounts posted the exact same four words: "the shoulder is wrong." Does anyone still have the original SVG?`,
+        reactions: { agree: 22, insightful: 36, disturbed: 19 },
+        userReactions: []
+      },
+      {
+        id: 'post-nd-02',
+        threadId: 'thread-nine-day-2010',
+        authorId: 'user-imani-vey',
+        authorName: 'Imani Vey',
+        authorHandle: 'mod_imani',
+        authorAvatar: 'folk-seal',
+        authorRole: 'Community Director',
+        createdAt: '2026-01-18 10:30',
+        content: `As community director, I can confirm that old moderation protocols from the Lantern era had strict guidelines against 'composite mapping'. The moderation system in 2026 is automated, but we still see quarantine alerts triggered if users try to run full-body anatomical alignment.`,
+        reactions: { agree: 15, insightful: 20, disturbed: 11 },
+        userReactions: []
+      }
+    ]
+  },
+  {
+    id: 'thread-synthesis-beta-feedback',
+    roomId: 'archival',
+    title: 'SYNTHESIS Beta: Are we forcing correlation across independent lore?',
+    authorId: 'user-ruth-kuroda',
+    authorName: 'Ruth Kuroda',
+    authorHandle: 'fieldruth',
+    authorAvatar: 'compass',
+    authorRole: 'Field Editor',
+    createdAt: '2026-01-20 15:40',
+    pin: true,
+    tags: ['synthesis', 'pattern-lab', 'fieldwork', 'consensus'],
+    postCount: 3,
+    excerpt: 'I took the SYNTHESIS beta output into the field last weekend. The eyewitness descriptions from three people in different valleys matched the software\'s generated composite down to the millimeter. That should be impossible.',
+    posts: [
+      {
+        id: 'post-syn-01',
+        threadId: 'thread-synthesis-beta-feedback',
+        authorId: 'user-ruth-kuroda',
+        authorName: 'Ruth Kuroda',
+        authorHandle: 'fieldruth',
+        authorAvatar: 'compass',
+        authorRole: 'Field Editor',
+        createdAt: '2026-01-20 15:40',
+        content: `Before SYNTHESIS was enabled, Greywake said he was 5'10", Black Hollow said 7'2", and Ash River said he had no neck.
+
+Last Saturday, I interviewed two independent witnesses at the Route 9 junction. Both described a 6'3" man with a 4-inch stiffened collar and an elongated right arm. That is the EXACT composite generated by SYNTHESIS on Friday night.
+
+The software isn't getting better at finding the truth. The creature is adapting to match what the archive outputs.`,
+        reactions: { agree: 29, insightful: 38, disturbed: 42 },
+        userReactions: []
+      },
+      {
+        id: 'post-syn-02',
+        threadId: 'thread-synthesis-beta-feedback',
+        authorId: 'user-nadia-feren',
+        authorName: 'Nadia Feren',
+        authorHandle: 'nadia_synthesis',
+        authorAvatar: 'spiral',
+        authorRole: 'SYNTHESIS Lead',
+        createdAt: '2026-01-20 16:15',
+        content: `We are monitoring the model weights closely. The system is designed to identify shared clusters without enforcing uniformity. If anyone sees abnormal convergence in facial or cranial parameters, please use the Contradiction Override button in Pattern Lab.`,
+        reactions: { agree: 18, insightful: 12, disturbed: 25 },
+        userReactions: []
       }
     ]
   }
 ];
 
-// Pre-authored scripted replies for the Live Comment Director
 export const authoredReplyLibrary = [
   {
-    triggerKeywords: ['collar', 'coat', 'pins', 'high-collar', 'fabric', 'brass'],
-    author: { name: 'Elena Vance', handle: 'evance_archive', role: 'Staff Archivist', avatar: 'lantern' },
-    content: 'Checked the 1902 glass plate again following your point. The brass pin heads are distinctly hexagonal in the original negative. That matches the 1874 timber scaler specifications exactly.',
-    delayMs: 3500
+    triggerKeywords: ['collar', 'coat', 'pins', 'greywake', 'high-coat'],
+    author: {
+      id: 'user-lucia-mendez',
+      name: 'Lucia Mendez',
+      handle: 'luciawalkshome',
+      role: 'Top Contributor',
+      avatar: 'radio'
+    },
+    delayMs: 3200,
+    contentTemplate: (userComment: string) =>
+      `Good catch on the collar pins. In the 1874 Greywake ledger, Heinrich Vane counted four brass drafting tacks. But in Ash River in 1938, Clara Miller insisted there were six with no side seams. As long as those numbers disagree, he stays pinned to the crossroads.`
   },
   {
-    triggerKeywords: ['gps', 'map', 'coordinates', 'distance', 'paces', 'corridor', 'line'],
-    author: { name: 'Marcus Zhou', handle: 'm_zhou_cadastre', role: 'Cartographer', avatar: 'branch' },
-    content: 'Running those coordinates through the spatial interpolation model right now. The convergence point lands within 40 meters of the old foundation stones.',
-    delayMs: 4200
+    triggerKeywords: ['map', 'corridor', 'coordinates', '44.2', 'line', 'survey'],
+    author: {
+      id: 'user-onebadmap',
+      name: 'One Bad Map',
+      handle: 'onebadmap',
+      role: 'Cartographer',
+      avatar: 'compass',
+      delayMs: 4100
+    },
+    delayMs: 4100,
+    contentTemplate: (userComment: string) =>
+      `I ran your coordinates against the 1888 Thaddeus Moore survey corridor. The 44.2 km corridor line connects Greywake, Ash River, and Black Hollow in a precise mathematical axis. Moore called it 'the stride of the stranger'.`
   },
   {
-    triggerKeywords: ['audio', 'sound', 'hydrophone', 'taps', 'cadence', 'acoustic', 'pulse'],
-    author: { name: 'Tariq Chen', handle: 'tariq_hydro', role: 'Acoustics Lead', avatar: 'spiral' },
-    content: 'The 1.05s pulse interval is consistent across three separate recording setups. Whatever is generating that transient isn\'t mechanical reverberation; it\'s an intentional rhythmic pulse.',
-    delayMs: 5000
+    triggerKeywords: ['hollow', 'armature', 'willow', 'parchment', 'inside'],
+    author: {
+      id: 'user-mireya-solis',
+      name: 'Mireya Solis',
+      handle: 'archive_mireya',
+      role: 'Board Emeritus',
+      avatar: 'lantern'
+    },
+    delayMs: 3800,
+    contentTemplate: (userComment: string) =>
+      `That hollow willow armature was noted in 1899. If you see the frame, remember the old rule: never speak of both the wood and the string in the same parish. Contradiction is our only real firewall.`
   },
   {
-    triggerKeywords: ['face', 'eyes', 'skin', 'tissue', 'feature', 'blank', 'head'],
-    author: { name: 'Dr. Sean Albright', handle: 'salbright_geo', role: 'Lead Geologist', avatar: 'compass' },
-    content: 'Notice that across the historical timeline, facial features are the absolute last anatomical tier to resolve. As long as individual towns disagree on eye color or jaw shape, the facial plane remains diffuse.',
-    delayMs: 4800
-  },
-  {
-    triggerKeywords: ['default'],
-    author: { name: 'Sarah Holloway', handle: 'holloway_tales', role: 'Oral Historian', avatar: 'folk-seal' },
-    content: 'Documenting this observation in the cross-county concordance index. The consistency across these reports is significantly higher than standard folklore variance.',
-    delayMs: 3800
+    triggerKeywords: ['face', 'synthesis', 'features', 'eyes', 'mask', 'photo'],
+    author: {
+      id: 'user-tomas-grell',
+      name: 'Tomas Grell',
+      handle: 'tomas_image_lab',
+      role: 'Image Archive Lead',
+      avatar: 'camera'
+    },
+    delayMs: 3500,
+    contentTemplate: (userComment: string) =>
+      `Every historical photo from 1897 to 2004 has an unresolvable blur over the facial plane. If SYNTHESIS generates a stable facial vector, the system warning flags will trip across the entire moderation queue.`
   }
 ];

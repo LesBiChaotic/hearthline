@@ -15,7 +15,7 @@ export const LegendComparator: React.FC<LegendComparatorProps> = ({
   onSaveEvidence
 }) => {
   const { playUiSound } = useSound();
-  const { unlockFlag, addNotification } = useStoryArg();
+  const { addStoryFlag, addNotification } = useStoryArg();
 
   const [selectedIds, setSelectedIds] = useState<string[]>([
     'legend-man-folded-collar',
@@ -39,157 +39,130 @@ export const LegendComparator: React.FC<LegendComparatorProps> = ({
       next = [...selectedIds, id];
     }
     setSelectedIds(next);
-    const res = calculateLegendSynthesis(next);
-    setSynthesis(res);
+    const result = calculateLegendSynthesis(next);
+    setSynthesis(result);
 
-    if (res.consistencyScore >= 75) {
-      unlockFlag('FLAG_SYNTHESIS_ACTIVE');
+    if (result.coherenceScore > 75) {
+      addStoryFlag('FLAG_HIGH_COHERENCE_DETECTED');
     }
   };
 
-  const handleSaveToEvidence = () => {
+  const handleSaveSynthesis = () => {
     playUiSound('save');
-    if (onSaveEvidence) {
-      onSaveEvidence(
-        `Synthesis Run: ${selectedIds.length} Legends (${synthesis.consistencyScore}% Coherence)`,
-        `Compared: ${selectedIds.join(', ')}. Shared Tags: ${synthesis.sharedTags.join(', ')}. Contradictions: ${synthesis.contradictions.length}.`
-      );
-    }
     setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 3000);
+    setTimeout(() => setSavedSuccess(false), 2500);
+    addStoryFlag('FLAG_COMPARATOR_USED');
+    addNotification({
+      title: 'Synthesis Matrix Saved',
+      message: `Cross-analysis of ${selectedIds.length} legends saved to local evidence station. Coherence index: ${synthesis.coherenceScore}%.`,
+      link: '/case-notes/evidence',
+      category: 'reply'
+    });
   };
 
   return (
     <div className="space-y-6">
-      {/* Selection Pills */}
+      {/* Legend Selector Pills */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">
-          Select 2 to 6 Folklore Entries for Cross-Analysis
+        <label className="block text-xs font-mono uppercase tracking-wider text-stone-500 mb-2">
+          Select 2–6 Oral Legends to Synthesize ({selectedIds.length}/6 selected)
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          {legends.map(l => {
-            const isSelected = selectedIds.includes(l.id);
+        <div className="flex flex-wrap gap-2">
+          {legends.map(legend => {
+            const isSelected = selectedIds.includes(legend.id);
             return (
               <button
-                key={l.id}
+                key={legend.id}
                 type="button"
-                onClick={() => toggleSelection(l.id)}
-                className={`p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between ${
+                onClick={() => toggleSelection(legend.id)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? 'border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100 font-semibold shadow-sm'
-                    : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                    ? 'bg-amber-700 text-white shadow-sm font-semibold'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700'
                 }`}
               >
-                <div className="truncate pr-2">
-                  <div className="truncate">{l.title}</div>
-                  <div className="text-[10px] text-stone-400 font-normal mt-0.5">
-                    {l.townIds.length} Recorded Townships
-                  </div>
-                </div>
-                <div className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 ${
-                  isSelected ? 'bg-amber-600 text-white' : 'border border-stone-300 dark:border-stone-700'
-                }`}>
-                  {isSelected && <Check size={14} />}
-                </div>
+                {isSelected && <Check size={13} />}
+                <span>{legend.title}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Synthesis Output Matrix */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left: Score Card */}
-        <div className="p-6 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-subtle flex flex-col justify-between">
+      {/* Synthesis Score & Analysis Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Metric Card */}
+        <div className="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-                Pattern Coherence Index
-              </span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold">
-                STAGE {synthesis.synthesisTier}
-              </span>
+            <span className="text-[10px] font-mono uppercase text-stone-500">
+              CONCORDANCE INDEX
+            </span>
+            <div className="text-4xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-1">
+              {synthesis.coherenceScore}%
             </div>
-
-            <div className="my-6 text-center">
-              <div className="text-5xl font-mono font-bold text-amber-600 dark:text-amber-400">
-                {synthesis.consistencyScore}%
-              </div>
-              <p className="text-xs text-stone-500 mt-2">
-                Narrative overlap across {selectedIds.length} regional corpora
-              </p>
-            </div>
-
-            {/* Anatomical Alignment Gauge */}
-            <div className="space-y-2 pt-2 border-t border-stone-100 dark:border-stone-800">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-600 dark:text-stone-400">Anatomical Alignment</span>
-                <span className="font-mono font-semibold">{synthesis.anatomicAlignmentPercentage}%</span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-                <div
-                  className="h-full bg-amber-600 dark:bg-amber-500 transition-all duration-500"
-                  style={{ width: `${synthesis.anatomicAlignmentPercentage}%` }}
-                />
-              </div>
+            <div className="text-xs font-mono text-stone-400 mt-1">
+              Status: {synthesis.riskLevel.toUpperCase()}
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-stone-200 dark:border-stone-800">
-            <button
-              type="button"
-              onClick={handleSaveToEvidence}
-              className="w-full py-2 px-3 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-600 hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2"
-            >
-              <Bookmark size={14} />
-              {savedSuccess ? 'Evidence Pinned to Case Notes!' : 'Pin Synthesis to Case Notes'}
-            </button>
+          <div className="space-y-2 text-xs">
+            <div className="flex justify-between text-stone-600 dark:text-stone-400">
+              <span>Shared Linguistic Tags:</span>
+              <span className="font-mono font-bold text-stone-900 dark:text-stone-100">{synthesis.sharedTags.length}</span>
+            </div>
+            <div className="flex justify-between text-stone-600 dark:text-stone-400">
+              <span>Active Contradictions:</span>
+              <span className="font-mono font-bold text-stone-900 dark:text-stone-100">{synthesis.contradictionCount}</span>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleSaveSynthesis}
+            className="w-full py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm transition-colors flex items-center justify-center gap-1.5"
+          >
+            <Bookmark size={14} />
+            {savedSuccess ? 'Saved to Station!' : 'Save Synthesis Result'}
+          </button>
         </div>
 
-        {/* Center & Right: Shared Tags & Contradiction Breakdown */}
-        <div className="lg:col-span-2 space-y-4">
-          {/* Shared Concordance Tags */}
-          <div className="p-5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-subtle">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-stone-500 mb-3 flex items-center gap-2">
-              <Sparkles size={14} className="text-amber-500" />
-              Shared Morphological & Behavioral Tags ({synthesis.sharedTags.length})
-            </h4>
-            <div className="flex flex-wrap gap-2">
+        {/* Narrative Summary & Shared Tags */}
+        <div className="md:col-span-2 p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4">
+          <div>
+            <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
+              Algorithmic Concordance Rationale
+            </h3>
+            <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
+              {synthesis.summary}
+            </p>
+          </div>
+
+          {/* Shared Tags */}
+          <div>
+            <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block mb-1.5">
+              Shared Concordance Tags
+            </span>
+            <div className="flex flex-wrap gap-1.5">
               {synthesis.sharedTags.map(tag => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800"
+                  className="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300"
                 >
                   #{tag}
                 </span>
               ))}
               {synthesis.sharedTags.length === 0 && (
-                <span className="text-xs text-stone-400">No mutual tags discovered between selections.</span>
+                <span className="text-xs font-mono text-stone-400">No shared tags detected across selected corpora.</span>
               )}
             </div>
           </div>
 
-          {/* Unresolved Contradictions (Critical for Story Prevention) */}
-          <div className="p-5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-subtle">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-3 flex items-center gap-2">
-              <AlertTriangle size={14} />
-              Active Narrative Contradictions ({synthesis.contradictions.length})
-            </h4>
-            <p className="text-xs text-stone-500 mb-3">
-              Note: Retaining contradictory folklore accounts prevents total anatomical convergence.
-            </p>
-            <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-              {synthesis.contradictions.map((c, i) => (
-                <div
-                  key={i}
-                  className="p-2.5 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300 leading-relaxed"
-                >
-                  • {c}
-                </div>
-              ))}
+          {/* Contradictions */}
+          {synthesis.contradictionCount > 0 && (
+            <div className="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-xs text-rose-900 dark:text-rose-300">
+              <strong>Remaining Regional Contradictions:</strong> {synthesis.contradictionCount} descriptor discrepancies prevent full topological collapse.
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

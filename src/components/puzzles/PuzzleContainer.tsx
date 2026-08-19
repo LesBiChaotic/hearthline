@@ -14,23 +14,23 @@ export const PuzzleContainer: React.FC<PuzzleContainerProps> = ({
   onSuccess
 }) => {
   const { playUiSound } = useSound();
-  const { unlockFlag, hasFlag } = useStoryArg();
+  const { solvePuzzle, storyFlags, solvedPuzzles } = useStoryArg();
 
   const [inputAnswer, setInputAnswer] = useState('');
   const [revealedHints, setRevealedHints] = useState<number>(0);
   const [isSolved, setIsSolved] = useState<boolean>(() => {
-    return puzzle.rewardFlags.some(flag => hasFlag(flag));
+    return solvedPuzzles.includes(puzzle.id) || puzzle.rewardFlags.some(flag => storyFlags.includes(flag));
   });
   const [errorFeedback, setErrorFeedback] = useState(false);
   const [showAccessibleMode, setShowAccessibleMode] = useState(false);
 
   const normalize = (val: string, method: string) => {
     const raw = val.trim().toUpperCase();
-    if (method === 'UPPERCASE_ALPHA_ONLY') {
+    if (method === 'letters_only') {
       return raw.replace(/[^A-Z]/g, '');
     }
-    if (method === 'TOWN_ID_SEQUENCE') {
-      return raw.replace(/[^A-Z0-9-]/g, '');
+    if (method === 'letters_and_spaces') {
+      return raw.replace(/[^A-Z\s]/g, '').replace(/\s+/g, ' ');
     }
     return raw;
   };
@@ -48,10 +48,10 @@ export const PuzzleContainer: React.FC<PuzzleContainerProps> = ({
     const provided = normalize(inputAnswer, puzzle.normalizer);
 
     if (expected === provided) {
-      playUiSound('success');
+      playUiSound('notify');
       setIsSolved(true);
       setErrorFeedback(false);
-      puzzle.rewardFlags.forEach(f => unlockFlag(f));
+      solvePuzzle(puzzle.id);
       if (onSuccess) onSuccess();
     } else {
       playUiSound('fail');

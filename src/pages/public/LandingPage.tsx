@@ -1,278 +1,317 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuthProfile } from '../../context/AuthProfileContext';
-import { useSound } from '../../context/SoundContext';
-import { mockLegends } from '../../mockData/legends';
+import { Link } from 'react-router-dom';
 import { mockTowns } from '../../mockData/towns';
+import { mockLegends } from '../../mockData/legends';
 import { mockThreads } from '../../mockData/communityData';
-import { AtlasMap } from '../../components/atlas/AtlasMap';
-import { mockSightings } from '../../mockData/sightings';
-import { mockMediaArtifacts } from '../../mockData/mediaArtifacts';
+import { useStoryArg } from '../../context/StoryArgContext';
+import { useSound } from '../../context/SoundContext';
 import {
   Map,
   BookOpen,
-  Eye,
   MessagesSquare,
-  ArrowRight,
   ShieldCheck,
+  ArrowRight,
+  Sparkles,
   Compass,
-  CheckCircle,
-  FileText
+  Radio,
+  FileText,
+  AlertCircle
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { isAuthenticated, loginLocal, visitor } = useAuthProfile();
+  const { storyTier, activeEnding, finalTelemetry } = useStoryArg();
   const { playUiSound } = useSound();
-  const navigate = useNavigate();
+  const [selectedLegendIndex, setSelectedLegendIndex] = useState(0);
 
-  const [quickHandle, setQuickHandle] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
-
-  const featuredLegends = mockLegends.slice(0, 3);
-  const recentThreads = mockThreads.slice(0, 3);
-
-  const handleQuickLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    playUiSound('open');
-    if (loginLocal(quickHandle || 'GuestObserver', rememberMe)) {
-      navigate('/home');
-    }
-  };
+  const activeLegend = mockLegends[selectedLegendIndex] || mockLegends[0];
 
   return (
-    <div className="space-y-12 sm:space-y-16 py-6 sm:py-10 px-4 max-w-7xl mx-auto">
-      {/* Hero Section: 390px mobile friendly & 1440px desktop spacious */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Column (Editorial / Login) */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 text-xs font-mono">
-            <Compass size={14} />
-            <span>2026 Living Folklore Atlas Simulation</span>
+    <div className="space-y-12 pb-16">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-stone-100 to-amber-50/40 dark:from-stone-900 dark:to-stone-950 border border-stone-200 dark:border-stone-800 p-6 sm:p-12 shadow-subtle">
+        <div className="max-w-3xl space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs font-mono font-medium border border-amber-500/20">
+            <Sparkles size={13} />
+            <span>2026 Living Folklore Atlas & Archival Concordance</span>
           </div>
 
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 dark:text-stone-100 tracking-tight leading-tight">
-              HEARTHLINE
-            </h1>
-            <p className="text-base sm:text-lg font-serif italic text-amber-800 dark:text-amber-400">
-              The Living Folklore Atlas & Archival Concordance
-            </p>
-          </div>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-stone-900 dark:text-stone-100 tracking-tight leading-[1.15]">
+            Every place remembers something.
+          </h1>
 
-          <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
-            A collaborative repository tracking oral histories, municipal boundary markers, and regional sightings across eight neighboring townships. Discover what gathers when stories agree.
+          <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed font-sans max-w-2xl">
+            A collaborative map and open research archive for regional oral history, roadside encounters, cadastre anomalies, and disputed folklore across eight contiguous townships.
           </p>
 
-          {/* Quick Action Buttons / Profile Section */}
-          {!isAuthenticated ? (
-            <div className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-elevation space-y-4">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-stone-500 font-bold">
-                Initialize Local Research Station
-              </h3>
+          {/* Core Principle Badge */}
+          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-stone-900/70 border border-stone-200 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300 font-serif italic max-w-xl">
+            "A story can matter without being literally true."
+          </div>
 
-              <form onSubmit={handleQuickLogin} className="space-y-3">
-                <div>
-                  <input
-                    type="text"
-                    value={quickHandle}
-                    onChange={e => setQuickHandle(e.target.value)}
-                    placeholder="Enter researcher handle or callsign..."
-                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 outline-none focus:border-amber-600"
-                  />
-                </div>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to="/atlas"
+              onClick={() => playUiSound('pin')}
+              className="px-5 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-elevation transition-all flex items-center gap-2"
+            >
+              <Map size={16} />
+              Open Coordinate Atlas
+            </Link>
 
-                <div className="flex items-center justify-between text-xs text-stone-500">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={e => setRememberMe(e.target.checked)}
-                      className="rounded accent-amber-600"
-                    />
-                    <span>Remember on this device</span>
-                  </label>
-                  <Link to="/signup" className="text-amber-700 dark:text-amber-400 hover:underline">
-                    Custom Profile
-                  </Link>
-                </div>
+            <Link
+              to="/legends"
+              onClick={() => playUiSound('open')}
+              className="px-5 py-3 rounded-xl bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 font-semibold text-xs sm:text-sm border border-stone-200 dark:border-stone-700 transition-all flex items-center gap-2"
+            >
+              <BookOpen size={16} />
+              Browse Oral Legends
+            </Link>
 
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <button
-                    type="submit"
-                    className="py-2.5 px-4 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition-colors shadow-sm text-center"
-                  >
-                    Quick Sign In
-                  </button>
-                  <Link
-                    to="/atlas"
-                    className="py-2.5 px-4 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 font-semibold text-xs transition-colors text-center"
-                  >
-                    Browse Public Atlas
-                  </Link>
-                </div>
-              </form>
-            </div>
-          ) : (
-            <div className="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 shadow-subtle space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase text-amber-800 dark:text-amber-300 font-bold">
-                  Active Station: @{visitor?.handle}
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200">
-                  ONLINE
-                </span>
-              </div>
-              <p className="text-xs text-stone-600 dark:text-stone-400">
-                Welcome back, {visitor?.displayName}. Your field notes, pinned evidence, and unlocked archives are synchronized.
-              </p>
-              <div className="flex gap-2 pt-1">
-                <Link
-                  to="/home"
-                  className="py-2 px-4 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs flex items-center gap-1.5"
-                >
-                  Enter Station Dashboard <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          )}
+            <Link
+              to="/login"
+              className="px-4 py-3 rounded-xl text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 text-xs font-semibold"
+            >
+              Visitor Sign In →
+            </Link>
+          </div>
         </div>
 
-        {/* Right Column: Interactive Map Preview */}
-        <div className="lg:col-span-7">
-          <div className="p-2 sm:p-4 bg-stone-200/50 dark:bg-stone-900/50 rounded-2xl border border-stone-300 dark:border-stone-800">
-            <div className="flex items-center justify-between px-2 pb-2 text-xs font-mono text-stone-500">
-              <span>REGIONAL CADASTRE RADIAL MAP</span>
-              <Link to="/atlas" className="text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1">
-                Full Screen Map <ArrowRight size={12} />
-              </Link>
-            </div>
-            <AtlasMap
-              towns={mockTowns}
-              legends={mockLegends}
-              sightings={mockSightings}
-              mediaArtifacts={mockMediaArtifacts}
-            />
-          </div>
+        {/* Hero Decorative Silhouette Visual (Story Reactive) */}
+        <div className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 opacity-15 dark:opacity-20 pointer-events-none select-none">
+          <svg width="220" height="220" viewBox="0 0 200 200" fill="none" stroke="currentColor" className="text-stone-800 dark:text-stone-200">
+            {/* Rigid coat outline */}
+            <path d="M 100 40 L 70 90 L 50 180 L 150 180 L 130 90 Z" strokeWidth="2" strokeDasharray={activeEnding === 'ENDING_B_FACE' ? 'none' : '4 3'} />
+            {/* High collar */}
+            <path d="M 85 45 L 85 20 L 115 20 L 115 45 Z" strokeWidth="2.5" />
+            {/* Head oval / Face vector */}
+            {activeEnding === 'ENDING_B_FACE' ? (
+              <g>
+                <ellipse cx="100" cy="22" rx="14" ry="18" strokeWidth="2" fill="currentColor" fillOpacity="0.1" />
+                <path d="M 94 20 Q 100 24 106 20" strokeWidth="1.5" />
+                <circle cx="95" cy="16" r="1.5" fill="currentColor" />
+                <circle cx="105" cy="16" r="1.5" fill="currentColor" />
+              </g>
+            ) : (
+              <ellipse cx="100" cy="22" rx="14" ry="18" strokeWidth="1.5" strokeDasharray="3 3" />
+            )}
+            {/* 44.2km baseline axis */}
+            <line x1="20" y1="180" x2="180" y2="40" strokeWidth="1" strokeOpacity="0.4" />
+          </svg>
         </div>
       </section>
 
-      {/* Featured Folklore Cards Section */}
+      {/* Terminal Telemetry Banner if Ending Reached */}
+      {activeEnding !== 'NONE' && (
+        <section className="p-6 rounded-2xl bg-stone-950 text-stone-100 border border-amber-900/60 font-mono text-xs space-y-4 shadow-xl">
+          <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+            <span className="text-amber-400 font-bold">SYNTHESIS TERMINAL TELEMETRY</span>
+            <span className="text-stone-400">ACTIVE STATE: {activeEnding}</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[11px]">
+            <div>
+              <div className="text-stone-500">CONVERGENCE:</div>
+              <div className="text-base font-bold text-amber-400">{finalTelemetry.convergenceRate}</div>
+            </div>
+            <div>
+              <div className="text-stone-500">ANATOMICAL CONSISTENCY:</div>
+              <div className="text-base font-bold text-stone-200">{finalTelemetry.anatomicalConsistency}</div>
+            </div>
+            <div>
+              <div className="text-stone-500">FACIAL CONSISTENCY:</div>
+              <div className="text-base font-bold text-emerald-400">{finalTelemetry.facialConsistency}</div>
+            </div>
+            <div>
+              <div className="text-stone-500">REPORTS CONTRADICTING:</div>
+              <div className="text-base font-bold text-rose-400">{finalTelemetry.reportsContradicting} / {finalTelemetry.newReportsCount}</div>
+            </div>
+          </div>
+          <div className="p-3 rounded-lg bg-stone-900 border border-stone-800 text-stone-300">
+            <div className="italic">"{finalTelemetry.lastCommunityPost}"</div>
+            <div className="text-amber-400 mt-1 font-bold">— @jonah_p: "{finalTelemetry.lastReply}"</div>
+          </div>
+        </section>
+      )}
+
+      {/* Interactive Atlas Preview Section */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+        <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-serif font-bold text-stone-900 dark:text-stone-100">
-              Featured Regional Folklore Corpora
+            <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100">
+              The 8 Regional Cadastres
             </h2>
-            <p className="text-xs text-stone-500 mt-0.5">
-              Core oral accounts undergoing cross-town synthesis and contradiction indexing.
+            <p className="text-xs sm:text-sm text-stone-500 font-sans mt-0.5">
+              Explore interconnected townships, surveyor triangulation benchmarks, and reported sightings.
             </p>
           </div>
           <Link
-            to="/legends"
+            to="/atlas"
             className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1"
           >
-            All Legends <ArrowRight size={14} />
+            Full Atlas View <ArrowRight size={14} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredLegends.map(l => (
-            <div
-              key={l.id}
-              className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle hover:border-amber-600/60 transition-all flex flex-col justify-between"
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {mockTowns.slice(0, 4).map(town => (
+            <Link
+              key={town.id}
+              to={`/atlas/town/${town.id}`}
+              className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle hover:border-amber-600/80 transition-all space-y-2 group"
             >
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-stone-400 mb-2">
-                  <span>RECORDED: {l.firstRecorded.split(' ')[0]}</span>
-                  <span>{l.townIds.length} TOWNS</span>
-                </div>
-                <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100 mb-2">
-                  {l.title}
-                </h3>
-                <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-3 leading-relaxed">
-                  {l.summary}
-                </p>
+              <div className="flex items-center justify-between text-xs font-mono text-stone-400">
+                <span>{town.region.split('(')[0]}</span>
               </div>
-
-              <div className="mt-4 pt-3 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between">
-                <div className="flex gap-1">
-                  {l.tags.slice(0, 2).map(t => (
-                    <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  to={`/legends/${l.id}`}
-                  className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
-                >
-                  Read Dossier →
-                </Link>
-              </div>
-            </div>
+              <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
+                {town.name}
+              </h3>
+              <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2 leading-relaxed font-sans">
+                {town.summary}
+              </p>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Community Activity Preview & Methodology Banner */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Community Preview */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100 flex items-center gap-2">
-              <MessagesSquare size={18} className="text-amber-600" />
-              Recent Field Discussions
-            </h3>
-            <Link to="/community" className="text-xs text-amber-700 dark:text-amber-400 hover:underline">
-              View All
-            </Link>
+      {/* Rotating Featured Legend Corpus */}
+      <section className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 dark:border-stone-800 pb-4">
+          <div>
+            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold">
+              FEATURED LORE ENTRY
+            </span>
+            <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-1">
+              {activeLegend.title}
+            </h2>
+            <div className="text-xs font-mono text-stone-500 mt-0.5">
+              First Recorded: {activeLegend.firstRecorded} • Regional Names: {activeLegend.localNames.slice(0, 3).join(', ')}
+            </div>
           </div>
 
-          <div className="divide-y divide-stone-100 dark:divide-stone-800">
-            {recentThreads.map(th => (
-              <Link
-                key={th.id}
-                to={`/community/thread/${th.id}`}
-                className="block py-3 hover:bg-stone-50 dark:hover:bg-stone-800/40 rounded-lg px-2 -mx-2 transition-colors"
+          <div className="flex items-center gap-1.5 self-start sm:self-auto">
+            {mockLegends.map((l, idx) => (
+              <button
+                key={l.id}
+                type="button"
+                onClick={() => setSelectedLegendIndex(idx)}
+                className={`px-3 py-1 text-xs font-mono rounded-lg transition-colors ${
+                  selectedLegendIndex === idx
+                    ? 'bg-amber-700 text-white font-bold'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200'
+                }`}
               >
-                <div className="text-xs font-semibold text-stone-900 dark:text-stone-100 line-clamp-1">
-                  {th.title}
-                </div>
-                <div className="text-[10px] text-stone-500 font-mono mt-1">
-                  By {th.authorName} • {th.postCount} posts • Room: {th.roomId}
-                </div>
-              </Link>
+                0{idx + 1}
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Archival Methodology Card */}
-        <div className="p-6 rounded-2xl bg-stone-100 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 flex flex-col justify-between space-y-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-stone-500 uppercase tracking-wider mb-2">
-              <FileText size={14} />
-              <span>Concordance Protocol</span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 space-y-4">
+            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-serif">
+              {activeLegend.fullText}
+            </p>
+
+            {activeLegend.operationalInstructionNote && (
+              <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-950 dark:text-amber-200 text-xs font-mono">
+                {activeLegend.operationalInstructionNote}
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-4 bg-stone-50 dark:bg-stone-950/60 p-5 rounded-2xl border border-stone-100 dark:border-stone-800">
+            <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-stone-700 dark:text-stone-300">
+              Documented Taboos & Rules
+            </h4>
+            <ul className="space-y-2 text-xs text-stone-600 dark:text-stone-400 font-sans">
+              {activeLegend.rules.map((rule, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="text-amber-600 font-bold">•</span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-2">
+              <Link
+                to={`/legends/${activeLegend.id}`}
+                className="w-full py-2 rounded-xl bg-stone-200 dark:bg-stone-800 hover:bg-amber-700 hover:text-white text-stone-800 dark:text-stone-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+              >
+                Inspect Archival Record <ArrowRight size={14} />
+              </Link>
             </div>
-            <h3 className="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">
-              The Hearthline Method
-            </h3>
-            <p className="text-xs text-stone-600 dark:text-stone-400 mt-2 leading-relaxed">
-              Unlike traditional folklore archives that catalog stories as isolated fables, Hearthline maps geometric and anatomical consistency across disparate county records. By analyzing where witness testimonies converge, researchers identify structural anomalies in physical topography.
+          </div>
+        </div>
+      </section>
+
+      {/* Community & Methodology Callout */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400">
+              <MessagesSquare size={22} />
+            </div>
+            <div>
+              <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
+                Community Discussion Rooms
+              </h3>
+              <p className="text-xs text-stone-500 font-sans">
+                Exchange field reports, hydrophone captures, and oral histories.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            {mockThreads.slice(0, 2).map(th => (
+              <Link
+                key={th.id}
+                to={`/community/thread/${th.id}`}
+                className="block p-3 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-100 dark:border-stone-800 hover:border-amber-600 transition-colors"
+              >
+                <div className="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-1">
+                  {th.title}
+                </div>
+                <div className="text-[11px] text-stone-500 font-mono mt-0.5">
+                  @{th.authorHandle} • {th.posts.length} replies
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            to="/community"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+          >
+            Enter Discussion Rooms <ArrowRight size={13} />
+          </Link>
+        </div>
+
+        <div className="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-subtle space-y-4 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400">
+                <ShieldCheck size={22} />
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
+                  Archival Methodology & Context
+                </h3>
+                <p className="text-xs text-stone-500 font-sans">
+                  The Rule of Contradiction Retention and oral history ethics.
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-sans">
+              Unlike encyclopedic databases that harmonize discrepancies, Hearthline explicitly preserves dissenting witness details. Contradiction is not an error—it is the foundational boundary that maintains cultural memory.
             </p>
           </div>
 
-          <div className="flex gap-3 pt-2">
+          <div className="pt-2">
             <Link
               to="/methodology"
-              className="px-4 py-2 rounded-lg bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 text-xs font-semibold"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
             >
-              Read Methodology
-            </Link>
-            <Link
-              to="/pattern-lab"
-              className="px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold"
-            >
-              Explore Pattern Lab
+              Read Verification Standards <ArrowRight size={13} />
             </Link>
           </div>
         </div>

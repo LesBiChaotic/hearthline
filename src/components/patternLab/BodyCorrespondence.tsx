@@ -7,7 +7,7 @@ import { Activity, ShieldAlert, CheckCircle2, AlertCircle, Sparkles } from 'luci
 
 export const BodyCorrespondence: React.FC = () => {
   const { playUiSound } = useSound();
-  const { storyTier, unlockFlag } = useStoryArg();
+  const { storyTier, addStoryFlag } = useStoryArg();
   const [selectedNode, setSelectedNode] = useState<AnatomyNode>(mockAnatomyNodes[0]);
 
   const handleSelect = (node: AnatomyNode) => {
@@ -45,99 +45,71 @@ export const BodyCorrespondence: React.FC = () => {
               >
                 <div>
                   <div className="text-xs font-bold">{node.label}</div>
-                  <div className="text-[10px] font-mono text-stone-500 mt-0.5">
-                    Zone: {node.anatomicalPart.toUpperCase()}
-                  </div>
+                  <div className="text-[10px] font-mono text-stone-400 uppercase">{node.anatomicalPart}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
+                  <span className={`text-xs font-mono font-bold ${
+                    node.consensusPercentage > 85 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600'
+                  }`}>
                     {node.consensusPercentage}%
-                  </div>
-                  <div className="text-[9px] text-stone-400">Concordance</div>
+                  </span>
+                  <div className="text-[9px] font-mono text-stone-400">STAGE {node.coherenceStage}</div>
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Center & Right: Selected Node Detail */}
-        <div className="md:col-span-2 p-6 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-subtle flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between pb-4 border-b border-stone-100 dark:border-stone-800">
-              <div>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 font-semibold">
-                  NODE REF: {selectedNode.id.toUpperCase()}
-                </span>
-                <h3 className="text-lg font-serif font-bold text-stone-900 dark:text-stone-100 mt-1">
-                  {selectedNode.label}
-                </h3>
-              </div>
-              <div className="text-right">
-                <span className="text-2xl font-mono font-bold text-amber-600 dark:text-amber-400">
-                  {selectedNode.consensusPercentage}%
-                </span>
-                <div className="text-[10px] text-stone-500 font-mono">Consensus Metric</div>
-              </div>
+        {/* Center & Right: Detail Breakdown & Descriptors */}
+        <div className="md:col-span-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 shadow-subtle space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-800 pb-4">
+            <div>
+              <span className="text-[10px] font-mono uppercase text-amber-600 font-bold">
+                ANATOMY NODE BREAKDOWN
+              </span>
+              <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100">
+                {selectedNode.label}
+              </h3>
             </div>
-
-            {/* Descriptors Comparison */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-              {/* Active Agreed Descriptors */}
-              <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40">
-                <h4 className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 mb-2">
-                  <CheckCircle2 size={14} />
-                  Harmonized Descriptors ({selectedNode.activeDescriptors.length})
-                </h4>
-                <ul className="space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
-                  {selectedNode.activeDescriptors.map((desc, i) => (
-                    <li key={i} className="flex items-start gap-1.5">
-                      <span className="text-emerald-600 mt-0.5">•</span>
-                      <span>{desc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Conflicting / Unharmonized Descriptors */}
-              <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
-                <h4 className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5 mb-2">
-                  <AlertCircle size={14} />
-                  Dissenting Discrepancies ({selectedNode.conflictingDescriptors.length})
-                </h4>
-                <ul className="space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
-                  {selectedNode.conflictingDescriptors.map((desc, i) => (
-                    <li key={i} className="flex items-start gap-1.5">
-                      <span className="text-amber-600 mt-0.5">•</span>
-                      <span>{desc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Connected Lore Corpora */}
-            <div className="mt-6">
-              <label className="block text-xs font-mono uppercase tracking-wider text-stone-500 mb-2">
-                Underlying Corpus Sources
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {selectedNode.connectedLegends.map(id => (
-                  <span
-                    key={id}
-                    className="text-xs font-mono px-2.5 py-1 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300"
-                  >
-                    {id}
-                  </span>
-                ))}
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-mono px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-semibold">
+                Consensus: {selectedNode.consensusPercentage}%
+              </span>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500 font-mono flex items-center justify-between">
-            <span>Coherence Stage: {selectedNode.coherenceStage} / 5</span>
-            <span className="text-amber-600 font-semibold">
-              {selectedNode.consensusPercentage > 90 ? 'LOCKED CONSENSUS' : 'MUTABLE DISPUTE'}
-            </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Active Descriptors */}
+            <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-100 dark:border-stone-800 space-y-2">
+              <div className="text-xs font-mono uppercase text-stone-500 font-bold flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-emerald-600" />
+                Agreed Anatomical Features
+              </div>
+              <ul className="space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
+                {selectedNode.activeDescriptors.map((desc, i) => (
+                  <li key={i} className="flex items-start gap-1.5">
+                    <span className="text-emerald-500 font-bold">•</span>
+                    <span>{desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Conflicting Descriptors */}
+            <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-100 dark:border-stone-800 space-y-2">
+              <div className="text-xs font-mono uppercase text-stone-500 font-bold flex items-center gap-1.5">
+                <AlertCircle size={14} className="text-amber-600" />
+                Remaining Contradictions
+              </div>
+              <ul className="space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
+                {selectedNode.conflictingDescriptors.map((desc, i) => (
+                  <li key={i} className="flex items-start gap-1.5">
+                    <span className="text-amber-500 font-bold">•</span>
+                    <span>{desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

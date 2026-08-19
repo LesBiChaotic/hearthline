@@ -3,22 +3,30 @@ import { mockLegends } from '../mockData/legends';
 
 export interface SynthesisResult {
   consistencyScore: number;
+  coherenceScore: number;
   sharedTags: string[];
   contradictions: string[];
+  contradictionCount: number;
   anatomicAlignmentPercentage: number;
   unlockedStoryAnomalies: string[];
   synthesisTier: StoryTier;
+  riskLevel: 'Low' | 'Moderate' | 'High' | 'Critical Convergence';
+  summary: string;
 }
 
 export const calculateLegendSynthesis = (selectedLegendIds: string[]): SynthesisResult => {
   if (selectedLegendIds.length < 2) {
     return {
       consistencyScore: 0,
+      coherenceScore: 0,
       sharedTags: [],
       contradictions: [],
+      contradictionCount: 0,
       anatomicAlignmentPercentage: 0,
       unlockedStoryAnomalies: [],
-      synthesisTier: 0
+      synthesisTier: 0,
+      riskLevel: 'Low',
+      summary: 'Select at least 2 oral folklore legends to compute cross-parish concordance.'
     };
   }
 
@@ -63,19 +71,32 @@ export const calculateLegendSynthesis = (selectedLegendIds: string[]): Synthesis
   }
 
   let synthesisTier: StoryTier = 0;
-  if (consistencyScore >= 50) synthesisTier = 1;
-  if (consistencyScore >= 65) synthesisTier = 2;
-  if (consistencyScore >= 75) synthesisTier = 3;
-  if (consistencyScore >= 85) synthesisTier = 5;
-  if (consistencyScore >= 95) synthesisTier = 6;
+  let riskLevel: 'Low' | 'Moderate' | 'High' | 'Critical Convergence' = 'Low';
+
+  if (consistencyScore >= 85) {
+    synthesisTier = 6;
+    riskLevel = 'Critical Convergence';
+  } else if (consistencyScore >= 75) {
+    synthesisTier = 3;
+    riskLevel = 'High';
+  } else if (consistencyScore >= 50) {
+    synthesisTier = 2;
+    riskLevel = 'Moderate';
+  }
+
+  const summary = `Synthesizing ${selectedLegends.length} folklore corpora across ${sharedTags.length} shared descriptors. Contradiction retention index: ${contradictions.length} discrepancies. Agreement level establishes a ${consistencyScore}% physical concordance rating.`;
 
   return {
     consistencyScore,
+    coherenceScore: consistencyScore,
     sharedTags,
     contradictions,
+    contradictionCount: contradictions.length,
     anatomicAlignmentPercentage,
     unlockedStoryAnomalies,
-    synthesisTier
+    synthesisTier,
+    riskLevel,
+    summary
   };
 };
 
@@ -89,14 +110,13 @@ export const getEffectiveStoryTier = (flags: string[], accessMode: StoryAccessMo
   }
 
   // Calculate from solved flags
-  if (flags.includes('FLAG_CONVERGENCE_PREVENTED')) return 8;
-  if (flags.includes('FLAG_FACE_SYNTHESIZED')) return 7;
-  if (flags.includes('FLAG_PHYSICAL_CONSISTENCY')) return 6;
+  if (flags.includes('FLAG_CONVERGENCE_PREVENTED') || flags.includes('FLAG_ENDING_ENDING_A_FRAGMENT') || flags.includes('FLAG_ENDING_ENDING_B_FACE')) return 8;
+  if (flags.includes('FLAG_CONTRADICTION_MAINTAINED') || flags.includes('FLAG_FACE_SYNTHESIZED')) return 7;
+  if (flags.includes('FLAG_NINEDAY_RECONSTRUCTED') || flags.includes('FLAG_PHYSICAL_CONSISTENCY')) return 6;
   if (flags.includes('FLAG_SYNTHESIS_ACTIVE')) return 5;
-  if (flags.includes('FLAG_MOD_UNLOCKED')) return 4;
-  if (flags.includes('FLAG_CORRIDOR_ALIGNED')) return 3;
+  if (flags.includes('FLAG_CORRIDOR_ALIGNED')) return 4;
   if (flags.includes('FLAG_BODY_PROBLEM_SOLVED')) return 2;
-  if (flags.includes('FLAG_CIPHER_SOLVED')) return 1;
+  if (flags.includes('FLAG_CIPHER_SOLVED')) return 2;
 
   return 0;
 };
